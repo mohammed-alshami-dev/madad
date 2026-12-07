@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Madad typography
+   Headings: "Baloo Bhaijaan 2" (rounded, warm, Arabic + Latin)
+   Body:     "Tajawal" (clean, readable, Arabic + Latin)
+   ========================================================================== */
+:root {
+    --madad-font-heading: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
+    --madad-font-body: "Tajawal", "Baloo Bhaijaan 2", system-ui, sans-serif;
+    --bs-body-font-family: var(--madad-font-body);
+    --bs-font-sans-serif: var(--madad-font-body);
+}
+
+body,
+p,
+input,
+textarea,
+select,
+.form-control,
+.form-select {
+    font-family: var(--madad-font-body);
+}
+
+body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.btn,
+.navbar .nav-link,
+.navbar .dropdown-item,
+.breadcrumb {
+    font-family: var(--madad-font-heading);
+    letter-spacing: 0;
+}
+
+h1, h2, h3,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Numbers: same fonts, lining figures with equal width so amounts,
+   progress percentages and animated counters line up and don't jitter. */
+body {
+    font-variant-numeric: lining-nums;
+}
+
+[data-toggle="counter-up"],
+.progress,
+.donation-item span,
+.counter,
+table td,
+table th {
+    font-variant-numeric: lining-nums tabular-nums;
+}

@@ -12,7 +12,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Tajawal', 'Baloo Bhaijaan 2', ...defaultTheme.fontFamily.sans],
+                heading: ['Baloo Bhaijaan 2', 'Tajawal', ...defaultTheme.fontFamily.sans],
             },
         },
     },
