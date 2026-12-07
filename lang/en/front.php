@@ -188,4 +188,18 @@ return [
     'confirm_subtitle' => 'This is a secure area. Please confirm your password to continue.',
     'confirm' => 'Confirm',
     'verify_title' => 'Verify Your Email',
+
+    // Header & hero
+    'skip_to_content' => 'Skip to content',
+    'brand_tagline' => 'Support that never ends',
+    'hero_label' => 'Madad campaigns',
+    'hero_eyebrow' => 'Together for Gaza',
+    'trust_secure_title' => 'Secure payment',
+    'trust_secure_text' => 'Donate by card directly through Stripe',
+    'trust_progress_title' => 'Clear progress',
+    'trust_progress_text' => 'See raised and remaining amounts for every campaign',
+    'trust_account_title' => 'Your donation history',
+    'trust_account_text' => 'Track all your donations from your account',
+    'carousel_prev' => 'Previous slide',
+    'carousel_next' => 'Next slide',
 ];

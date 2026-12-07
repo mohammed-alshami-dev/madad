@@ -81,77 +81,60 @@
             'fab fa-instagram' => setting('instagram'),
             'fab fa-youtube' => setting('youtube'),
         ]);
+        $socialNames = ['fab fa-facebook-f' => 'Facebook', 'fab fa-x-twitter' => 'X', 'fab fa-instagram' => 'Instagram', 'fab fa-youtube' => 'YouTube'];
     @endphp
 
-    <!-- Topbar Start -->
-    <div class="container-fluid bg-secondary top-bar wow fadeIn" data-wow-delay="0.1s">
-        <div class="row align-items-center h-100">
-            <div class="col-lg-4 text-center text-lg-start">
-                <a href="{{ route('front.index') }}" class="d-inline-flex align-items-center">
-                    @if (setting('site_logo'))
-                        <img height="60" src="{{ asset(setting('site_logo')) }}" alt="{{ $siteName }}">
-                    @else
-                        <h1 class="display-5 text-primary m-0">{{ $siteName }}</h1>
+    <!-- Header Start -->
+    <a class="skip-link" href="#main">{{ __('front.skip_to_content') }}</a>
+    <header class="site-header sticky-top">
+        <div class="header-top d-none d-lg-block">
+            <div class="container d-flex align-items-center justify-content-between">
+                <ul class="header-contact list-unstyled d-flex align-items-center m-0">
+                    @if ($address)
+                        <li><i class="fa fa-location-dot" aria-hidden="true"></i>{{ $address }}</li>
                     @endif
-                </a>
-            </div>
-            <div class="col-lg-8 d-none d-lg-block">
-                <div class="row justify-content-end">
                     @if ($phone)
-                        <div class="col-lg-4">
-                            <div class="d-flex justify-content-end">
-                                <div class="flex-shrink-0 btn-square bg-primary">
-                                    <i class="fa fa-phone-alt text-dark"></i>
-                                </div>
-                                <div class="ms-2">
-                                    <h6 class="text-primary mb-0">{{ __('front.call_us_label') }}</h6>
-                                    <a class="text-white" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><bdi>{{ $phone }}</bdi></a>
-                                </div>
-                            </div>
-                        </div>
+                        <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><bdi>{{ $phone }}</bdi></a></li>
                     @endif
                     @if ($email)
-                        <div class="col-lg-4">
-                            <div class="d-flex justify-content-end">
-                                <div class="flex-shrink-0 btn-square bg-primary">
-                                    <i class="fa fa-envelope-open text-dark"></i>
-                                </div>
-                                <div class="ms-2">
-                                    <h6 class="text-primary mb-0">{{ __('front.mail_us_label') }}</h6>
-                                    <a class="text-white" href="mailto:{{ $email }}">{{ $email }}</a>
-                                </div>
-                            </div>
-                        </div>
+                        <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:{{ $email }}">{{ $email }}</a></li>
                     @endif
-                    <div class="col-lg-4">
-                        <div class="d-flex justify-content-end">
-                            <div class="flex-shrink-0 btn-square bg-primary">
-                                <i class="fa fa-map-marker-alt text-dark"></i>
-                            </div>
-                            <div class="ms-2">
-                                <h6 class="text-primary mb-0">{{ __('front.address_label') }}</h6>
-                                <span class="text-white">{{ $address }}</span>
-                            </div>
-                        </div>
-                    </div>
+                </ul>
+                <div class="d-flex align-items-center header-social">
+                    @foreach ($socialLinks as $icon => $url)
+                        <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $socialNames[$icon] }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
+                    @endforeach
                 </div>
             </div>
         </div>
-    </div>
-    <!-- Topbar End -->
 
+        <nav class="navbar navbar-expand-xl main-nav" aria-label="{{ __('front.nav_menu') }}">
+            <div class="container">
+                <a href="{{ route('front.index') }}" class="navbar-brand brand">
+                    @if (setting('site_logo'))
+                        <img height="52" src="{{ asset(setting('site_logo')) }}" alt="{{ $siteName }}">
+                    @else
+                        <span class="brand-mark" aria-hidden="true"><i class="fa fa-hand-holding-heart"></i></span>
+                        <span class="brand-text">
+                            <strong>{{ $siteName }}</strong>
+                            <small>{{ __('front.brand_tagline') }}</small>
+                        </span>
+                    @endif
+                </a>
 
-    <!-- Navbar Start -->
-    <div class="container-fluid bg-secondary px-0 wow fadeIn" data-wow-delay="0.1s">
-        <div class="nav-bar">
-            <nav class="navbar navbar-expand-lg bg-primary navbar-dark px-4 py-lg-0">
-                <h4 class="d-lg-none m-0">{{ __('front.nav_menu') }}</h4>
-                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse" aria-label="{{ __('front.nav_menu') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav">
+                <div class="d-flex align-items-center gap-2 order-xl-3">
+                    <a class="btn btn-primary btn-donate" href="{{ route('front.donations') }}">
+                        <i class="fa fa-heart" aria-hidden="true"></i><span>{{ __('front.donate_now') }}</span>
+                    </a>
+                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse"
+                        data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
+                        aria-label="{{ __('front.nav_menu') }}">
+                        <i class="fa fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-xl-2" id="navbarCollapse">
+                    <div class="navbar-nav mx-xl-auto">
                         @foreach ([
                             'front.index' => 'nav_home',
                             'front.about' => 'nav_about',
@@ -160,15 +143,16 @@
                             'front.events' => 'nav_events',
                             'front.contact' => 'nav_contact',
                         ] as $routeName => $label)
-                            <a href="{{ route($routeName) }}"
+                            <a href="{{ route($routeName) }}" @if (request()->routeIs($routeName)) aria-current="page" @endif
                                 class="nav-item nav-link {{ request()->routeIs($routeName) ? 'active' : '' }}">{{ __("front.$label") }}</a>
                         @endforeach
-
+                    </div>
+                    <div class="navbar-nav nav-aux">
                         @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                             @if ($localeCode !== app()->getLocale())
                                 <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                    hreflang="{{ $localeCode }}" class="nav-item nav-link"><i
-                                        class="fa fa-globe me-1"></i>{{ $properties['native'] }}</a>
+                                    hreflang="{{ $localeCode }}" lang="{{ $localeCode }}" class="nav-item nav-link"><i
+                                        class="fa fa-globe me-1" aria-hidden="true"></i>{{ $properties['native'] }}</a>
                             @endif
                         @endforeach
 
@@ -177,29 +161,27 @@
                                 <a href="{{ route('dashboard') }}" class="nav-item nav-link">{{ __('front.nav_dashboard') }}</a>
                             @endif
                             <a href="{{ route('front.account') }}"
-                                class="nav-item nav-link {{ request()->routeIs('front.account') ? 'active' : '' }}">{{ __('front.nav_account') }}</a>
+                                class="nav-item nav-link {{ request()->routeIs('front.account') ? 'active' : '' }}"><i
+                                    class="fa fa-circle-user me-1" aria-hidden="true"></i>{{ __('front.nav_account') }}</a>
                             <form method="POST" action="{{ route('logout') }}" class="d-flex">
                                 @csrf
                                 <button type="submit" class="nav-item nav-link btn btn-link border-0">{{ __('front.nav_logout') }}</button>
                             </form>
                         @else
-                            <a href="{{ route('login') }}" class="nav-item nav-link">{{ __('front.nav_login') }}</a>
+                            <a href="{{ route('login') }}" class="nav-item nav-link"><i class="fa fa-circle-user me-1"
+                                    aria-hidden="true"></i>{{ __('front.nav_login') }}</a>
                         @endauth
                     </div>
-                    @if ($socialLinks)
-                        <div class="d-none d-lg-flex ms-auto">
-                            @foreach ($socialLinks as $icon => $url)
-                                <a class="btn btn-square btn-dark ms-2" href="{{ $url }}" target="_blank" rel="noopener"><i class="{{ $icon }}"></i></a>
-                            @endforeach
-                        </div>
-                    @endif
                 </div>
-            </nav>
-        </div>
-    </div>
-    <!-- Navbar End -->
+            </div>
+        </nav>
+    </header>
+    <!-- Header End -->
+
+    <main id="main">
 
     @yield('content')
+    </main>
 
     <!-- Footer Start -->
     <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.1s">
@@ -217,7 +199,7 @@
                     @if ($socialLinks)
                         <div class="d-flex pt-3">
                             @foreach ($socialLinks as $icon => $url)
-                                <a class="btn btn-square btn-primary me-2" href="{{ $url }}" target="_blank" rel="noopener"><i class="{{ $icon }}"></i></a>
+                                <a class="btn btn-square btn-primary me-2" href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $socialNames[$icon] }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
                             @endforeach
                         </div>
                     @endif
@@ -251,7 +233,7 @@
             </div>
         </div>
         <div class="copyright pt-5">
-            <div class="row">
+            <div class="container"><div class="row">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
                     &copy; <bdi>{{ date('Y') }}</bdi> <a class="fw-semi-bold" href="{{ route('front.index') }}">{{ $siteName }}</a>.
                     {{ __('front.rights') }}
@@ -262,7 +244,7 @@
                     Designed By <a class="fw-semi-bold" href="https://htmlcodex.com">HTML Codex</a>.
                     Distributed by <a class="fw-semi-bold" href="https://themewagon.com">ThemeWagon</a>
                 </div>
-            </div>
+            </div></div>
         </div>
     </div>
     <!-- Footer End -->

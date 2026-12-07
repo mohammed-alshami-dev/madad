@@ -188,4 +188,18 @@ return [
     'confirm_subtitle' => 'هذه منطقة محمية، أكّد كلمة المرور للمتابعة.',
     'confirm' => 'تأكيد',
     'verify_title' => 'تأكيد البريد الإلكتروني',
+
+    // Header & hero
+    'skip_to_content' => 'تخطَّ إلى المحتوى',
+    'brand_tagline' => 'العون الذي لا ينقطع',
+    'hero_label' => 'حملات مدد',
+    'hero_eyebrow' => 'معاً لأهل غزة',
+    'trust_secure_title' => 'دفع آمن',
+    'trust_secure_text' => 'تبرّعك يتم عبر Stripe ببطاقتك مباشرة',
+    'trust_progress_title' => 'تقدّم واضح',
+    'trust_progress_text' => 'ترى المبلغ المجموع والمتبقي لكل حملة',
+    'trust_account_title' => 'سجل تبرعاتك',
+    'trust_account_text' => 'تابع كل تبرعاتك من حسابك',
+    'carousel_prev' => 'الشريحة السابقة',
+    'carousel_next' => 'الشريحة التالية',
 ];
