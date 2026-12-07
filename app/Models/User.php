@@ -46,6 +46,14 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    /**
+     * Where to send the user after login/verification: admins to the dashboard, donors to their account.
+     */
+    public function homeRoute(): string
+    {
+        return $this->type === 'admin' ? 'dashboard' : 'front.account';
+    }
+
     public function donations()
     {
         return $this->hasMany(Payment::class, 'user_id');

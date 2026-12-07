@@ -1,52 +1,15 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
-
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@extends('front.app')
+@section('title', __('front.register') . ' | ' . config('app.name' . (app()->getLocale() === 'ar' ? '_ar' : '')))
+@section('content')
+    @component('front.partials.auth-card', ['title' => __('front.register'), 'subtitle' => __('front.register_subtitle')])
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
+            @include('front.partials.auth-field', ['name' => 'name', 'label' => __('front.your_name'), 'autocomplete' => 'name', 'autofocus' => true])
+            @include('front.partials.auth-field', ['name' => 'email', 'type' => 'email', 'label' => __('front.your_email'), 'autocomplete' => 'username'])
+            @include('front.partials.auth-field', ['name' => 'password', 'type' => 'password', 'label' => __('front.password'), 'autocomplete' => 'new-password'])
+            @include('front.partials.auth-field', ['name' => 'password_confirmation', 'type' => 'password', 'label' => __('front.confirm_password'), 'autocomplete' => 'new-password'])
+            <button type="submit" class="btn btn-primary w-100 py-3">{{ __('front.register') }}</button>
+            <p class="text-center mt-4 mb-0">{{ __('front.have_account') }} <a href="{{ route('login') }}">{{ __('front.nav_login') }}</a></p>
+        </form>
+    @endcomponent
+@endsection

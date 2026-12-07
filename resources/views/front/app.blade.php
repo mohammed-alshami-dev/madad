@@ -176,6 +176,8 @@
                             @if (auth()->user()->type === 'admin')
                                 <a href="{{ route('dashboard') }}" class="nav-item nav-link">{{ __('front.nav_dashboard') }}</a>
                             @endif
+                            <a href="{{ route('front.account') }}"
+                                class="nav-item nav-link {{ request()->routeIs('front.account') ? 'active' : '' }}">{{ __('front.nav_account') }}</a>
                             <form method="POST" action="{{ route('logout') }}" class="d-flex">
                                 @csrf
                                 <button type="submit" class="nav-item nav-link btn btn-link border-0">{{ __('front.nav_logout') }}</button>

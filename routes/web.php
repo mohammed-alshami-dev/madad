@@ -10,6 +10,7 @@ use App\Http\Controllers\Dashboard\SliderController;
 use App\Http\Controllers\Dashboard\StatisticController;
 use App\Http\Controllers\Dashboard\TeamController;
 use App\Http\Controllers\Dashboard\TestimonialController;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -46,6 +47,11 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
 
         Route::get('/payment/cancel', [PaymentController::class, 'donate_cancel'])
             ->name('donate_cancel');
+
+        Route::middleware('auth')->group(function () {
+            Route::get('/account', [AccountController::class, 'index'])->name('account');
+            Route::patch('/account', [AccountController::class, 'update'])->name('account.update');
+        });
     });
 
     //Dashboard

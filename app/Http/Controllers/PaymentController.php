@@ -130,7 +130,7 @@ class PaymentController extends Controller
 
         flash()->success(__('front.payment_success'));
 
-        return redirect()->route('front.index');
+        return redirect()->route(Auth::check() ? 'front.account' : 'front.index');
     }
 
     public function donate_cancel(Request $request)

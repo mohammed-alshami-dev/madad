@@ -13,8 +13,8 @@ return [
     |
     */
 
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'failed' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    'password' => 'كلمة المرور غير صحيحة.',
+    'throttle' => 'محاولات كثيرة لتسجيل الدخول. حاول مرة أخرى بعد :seconds ثانية.',
 
 ];
