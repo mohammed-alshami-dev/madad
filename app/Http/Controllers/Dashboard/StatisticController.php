@@ -78,6 +78,7 @@ class StatisticController extends Controller
             'title_en' => 'required',
             'title_ar' => 'required',
             'number' => 'required',
+            'icon' => 'nullable|image|max:4096',
         ]);
 
         $statistic->update([

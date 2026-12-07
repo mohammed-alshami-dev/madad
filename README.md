@@ -35,5 +35,41 @@ php artisan serve
 
 حساب الأدمن الافتراضي: `admin@madad.test` / `password` (غيّره من `ADMIN_EMAIL` و `ADMIN_PASSWORD` قبل النشر).
 
+## 💳 تفعيل الدفع (Stripe)
+1. من لوحة Stripe خذ المفاتيح وضعها في `.env`:
+```env
+STRIPE_KEY=pk_...
+STRIPE_SECRET=sk_...
+STRIPE_CURRENCY=usd
+```
+2. أضف Webhook على الرابط `https://your-domain/stripe/webhook` للأحداث `checkout.session.completed` و `checkout.session.expired`، وضع مفتاح التوقيع في `STRIPE_WEBHOOK_SECRET`.
+3. للتجربة محلياً: `stripe listen --forward-to localhost:8000/stripe/webhook`.
+
+بدون هذه المفاتيح يعمل الموقع كاملاً، لكن زر التبرع يعرض رسالة أن الدفع غير مفعّل.
+
+## ✉️ البريد
+رسائل تأكيد الحساب واستعادة كلمة المرور تحتاج إعدادات SMTP حقيقية (`MAIL_MAILER=smtp` و `MAIL_HOST` ...). القيمة `log` تكتبها في `storage/logs` فقط.
+
+## ⚙️ الإعدادات من لوحة التحكم
+من **لوحة التحكم ← الإعدادات**: الهاتف، البريد، العنوان، روابط التواصل، الشعار، وكل عناوين ونصوص أقسام الموقع بالعربية والإنجليزية. الحقل الفارغ يعرض النص الافتراضي.
+
+## 🧪 الاختبارات
+الاختبارات تعمل على قاعدة MySQL منفصلة اسمها `madad_test` (تُمسح بياناتها مع كل تشغيل):
+```sql
+CREATE DATABASE madad_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+```bash
+php artisan test
+```
+
+## 🌐 قبل النشر
+* `APP_ENV=production` و `APP_DEBUG=false` و `APP_URL` بالدومين الحقيقي مع HTTPS.
+* غيّر `ADMIN_EMAIL` و `ADMIN_PASSWORD` قبل `db:seed`، أو غيّر كلمة المرور من الملف الشخصي بعد الدخول.
+* اضبط مفاتيح Stripe والـ Webhook وإعدادات البريد.
+* `php artisan config:cache && php artisan route:trans:cache && php artisan view:cache`.
+
+## 📷 الصور
+صور الحملات من ويكيميديا كومنز بتراخيص حرة، وحقوق كل صورة معروضة في صفحة «حقوق الصور» على الموقع (`/credits`) وفي `config/photo_credits.php`.
+
 ## 👨‍💻 المطور
 **محمد إيهاب (Mohammed Bin Ehab)** - طالب هندسة برمجيات - جامعة الأزهر.

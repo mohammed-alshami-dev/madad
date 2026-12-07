@@ -41,4 +41,12 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * An administrator who can open the dashboard.
+     */
+    public function admin(): static
+    {
+        return $this->afterMaking(fn ($user) => $user->forceFill(['type' => 'admin']));
+    }
 }

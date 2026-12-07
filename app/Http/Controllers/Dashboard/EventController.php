@@ -86,6 +86,7 @@ class EventController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
+            'image' => 'nullable|image|max:4096',
         ]);
 
         $event->update([

@@ -81,6 +81,7 @@ class TestimonialController extends Controller
             'title_en' => 'required',
             'title_ar' => 'required',
             'review' => 'required',
+            'image' => 'nullable|image|max:4096',
         ]);
 
         $testimonial->update([

@@ -95,6 +95,7 @@ youTube
             'title_ar' => 'required',
             'position_en' => 'required',
             'position_ar' => 'required',
+            'image' => 'nullable|image|max:4096',
         ]);
 
         $team->update([

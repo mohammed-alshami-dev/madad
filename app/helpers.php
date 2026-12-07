@@ -10,15 +10,18 @@ if (! function_exists('setting')) {
      */
     function setting(string $key, ?string $default = null): ?string
     {
-        static $settings = null;
-
-        if ($settings === null) {
+        // Loaded once per request and kept in the container, so a new request (or test) always reads fresh values.
+        if (! app()->bound('madad.settings')) {
             try {
-                $settings = \App\Models\Setting::pluck('value', 'key')->toArray();
+                $loaded = \App\Models\Setting::pluck('value', 'key')->toArray();
             } catch (\Throwable $e) {
-                $settings = [];
+                $loaded = [];
             }
+
+            app()->instance('madad.settings', $loaded);
         }
+
+        $settings = app('madad.settings');
 
         $locale = app()->getLocale();
 
