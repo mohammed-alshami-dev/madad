@@ -15,7 +15,22 @@
 * Stripe Checkout
 * mcamara/laravel-localization
 
-## 🚀 التشغيل محلياً
+## 🐳 التشغيل بـ Docker (Windows + WSL أو Linux)
+لا يحتاج PHP ولا MySQL على جهازك، فقط Docker. على Windows نفّذ الأوامر داخل طرفية WSL (Ubuntu).
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php84-composer:latest composer install --ignore-platform-reqs
+cp .env.docker.example .env
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
+```
+الموقع على `http://localhost:8000`. قاعدة البيانات متاحة لبرامج مثل DBeaver على `127.0.0.1:3307` (المستخدم `sail` وكلمة المرور `password`).
+- الاختبارات: `./vendor/bin/sail artisan test` (قاعدة `madad_test` تُنشأ تلقائياً مع أول تشغيل).
+- الإيقاف: `./vendor/bin/sail down`، وإضافة `-v` تحذف بيانات قاعدة البيانات.
+
+## 🚀 التشغيل محلياً (بدون Docker)
 1. أنشئ قاعدة بيانات MySQL باسم `madad` (ترميز `utf8mb4`):
 ```sql
 CREATE DATABASE madad CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
