@@ -54,7 +54,7 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 
-    Route::prefix('dashboard')->name('dashboard.')->group(function () {
+    Route::prefix('dashboard')->name('dashboard.')->middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('sliders', SliderController::class);
         Route::resource('categories', CategoryController::class);
         Route::resource('campaigns', CampaignController::class);

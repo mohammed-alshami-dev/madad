@@ -30,7 +30,7 @@
         <x-input-label for="image" :value="__('admin.image')" />
         <x-text-input id="image" class="block mt-1 w-full" type="file" name="image" :value="old('image', $service->image)" />
         @if ($service && $service->image)
-            <img class="mt-1 w-24 h-16 object-cover rounded-md border" src="{{ asset($service->image->path) }}"
+            <img class="mt-1 w-24 h-16 object-cover rounded-md border" src="{{ asset($service->icon ?? 'uploads/default/slider.png') }}"
                 alt="service image">
         @endif
         <x-input-error :messages="$errors->get('image')" class="mt-2" />

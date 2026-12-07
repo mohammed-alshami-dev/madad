@@ -121,9 +121,11 @@ class CampaignController extends Controller
             'category_id' => $request->category_id,
         ]);
         if ($request->hasFile('image')) {
-            File::delete(public_path($campaign->image->path));
+            if ($campaign->image) {
+                File::delete(public_path($campaign->image->path));
+            }
             $path = $request->file('image')->store('uploads/campaigns', 'custom');
-            $campaign->image()->update([
+            $campaign->image()->updateOrCreate([], [
                 'path' => $path,
             ]);
         }
@@ -149,8 +151,10 @@ class CampaignController extends Controller
      */
     public function destroy(Campaign $campaign)
     {
-        File::delete(public_path($campaign->image->path));
-        $campaign->image()->delete();
+        foreach ($campaign->images as $image) {
+            File::delete(public_path($image->path));
+            $image->delete();
+        }
         $campaign->delete();
 
         flash()->warning('Campaign Deleted Successfully ');
@@ -161,6 +165,11 @@ class CampaignController extends Controller
 
     function delete_image(Campaign $campaign, Image $image)
     {
+        abort_unless(
+            $image->imageable_type === Campaign::class && (int) $image->imageable_id === $campaign->id,
+            404
+        );
+
         File::delete(public_path($image->path));
         $image->delete();
         return [

@@ -57,7 +57,7 @@
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
                                             <span class="capitalize">
-                                                ${{ $donor->donations->sum('amount') }}
+                                                ${{ $donor->donations->where('status', 'completed')->sum('amount') }}
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 text-center">

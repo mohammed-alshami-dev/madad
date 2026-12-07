@@ -21,7 +21,7 @@
                         </div>
                         <div class="col-lg-6">
                             <div class="carousel-img">
-                                <img class="w-100" src="{{ asset($slider->image->path) }}" alt="Image">
+                                <img class="w-100" src="{{ asset($slider->image?->path ?? 'uploads/default/slider.png') }}" alt="Image">
                             </div>
                         </div>
                     </div>
@@ -344,7 +344,7 @@
                             </div>
                             <div class="donation-detail">
                                 <div class="position-relative mb-4">
-                                    <img class="img-fluid w-100" src="{{ asset($campaign->image->path) }}"
+                                    <img class="img-fluid w-100" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.png') }}"
                                         alt="">
                                     <a href="#!"
                                         class="btn btn-sm btn-secondary px-3 position-absolute top-0 end-0">{{ $campaign->category->title_trans }}</a>

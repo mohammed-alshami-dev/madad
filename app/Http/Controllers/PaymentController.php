@@ -6,63 +6,93 @@ use App\Models\Campaign;
 use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Stripe\Stripe;
 use Stripe\Checkout\Session as StripeSession;
+use Stripe\Exception\ApiErrorException;
+use Stripe\Exception\SignatureVerificationException;
+use Stripe\Stripe;
+use Stripe\Webhook;
+use UnexpectedValueException;
 
 class PaymentController extends Controller
 {
     public function donate(Campaign $campaign)
     {
+        $campaign->load(['image', 'gallery', 'category', 'donations']);
+
         return view('front.donate', compact('campaign'));
     }
 
     public function donate_process(Request $request)
     {
-        // تحديد المبلغ
-        $amount = $request->custom_amount ?: $request->fixed_amount;
+        $data = $request->validate([
+            'campaign_id' => 'required|exists:campaigns,id',
+            'fixed_amount' => 'nullable|numeric|min:1|max:100000',
+            'custom_amount' => 'nullable|numeric|min:1|max:100000',
+            'payment_gateway' => 'required|in:stripe',
+            'anonymous' => 'nullable|boolean',
+        ]);
 
-        // إنشاء سجل الدفع مع رقم معاملة مؤقت لتفادي خطأ المايجريشن
+        $amount = $data['custom_amount'] ?? $data['fixed_amount'] ?? null;
+
+        if (! $amount) {
+            return back()->withErrors(['custom_amount' => __('Please choose or enter a donation amount.')])->withInput();
+        }
+
         $payment = Payment::create([
-            'campaign_id' => $request->campaign_id,
-            'user_id' => $request->anonymous ? null : Auth::id(),
-            'amount' => $amount,
-            'payment_gateway' => $request->payment_gateway,
+            'campaign_id' => $data['campaign_id'],
+            'user_id' => $request->boolean('anonymous') ? null : Auth::id(),
+            'amount' => round((float) $amount, 2),
+            'payment_gateway' => $data['payment_gateway'],
             'status' => 'processing',
             'transaction_number' => 'TEMP-' . Str::upper(Str::random(10)),
         ]);
 
-        return match ($request->payment_gateway) {
-            'stripe' => $this->payWithStripe($payment),
-            // 'paypal' => $this->payWithPaypal($payment),
-            default  => back()->with('error', 'Gateway not supported'),
-        };
+        return $this->payWithStripe($payment);
     }
 
-    private function payWithStripe($payment)
+    private function payWithStripe(Payment $payment)
     {
+        if (! config('services.stripe.secret')) {
+            $payment->update(['status' => 'canceled']);
+            flash()->error(__('Online payment is not configured yet. Please try again later.'));
+
+            return back();
+        }
+
         Stripe::setApiKey(config('services.stripe.secret'));
 
-        $session = StripeSession::create([
-            'payment_method_types' => ['card'],
-            'line_items' => [[
-                'price_data' => [
-                    'currency' => 'usd',
-                    'product_data' => [
-                        'name' => 'Donation for Campaign #' . $payment->campaign_id,
+        try {
+            $session = StripeSession::create([
+                'payment_method_types' => ['card'],
+                'line_items' => [[
+                    'price_data' => [
+                        'currency' => config('services.stripe.currency', 'usd'),
+                        'product_data' => [
+                            'name' => config('app.name') . ' - ' . ($payment->campaign->title['en'] ?? 'Campaign #' . $payment->campaign_id),
+                        ],
+                        'unit_amount' => (int) round($payment->amount * 100),
                     ],
-                    'unit_amount' => $payment->amount * 100, // السنت
+                    'quantity' => 1,
+                ]],
+                'mode' => 'payment',
+                'customer_email' => Auth::user()?->email,
+                'metadata' => [
+                    'donation_id' => $payment->id,
                 ],
-                'quantity' => 1,
-            ]],
-            'mode' => 'payment',
-            'metadata' => [
-                'donation_id' => $payment->id,
-            ],
-            // لاحظ استخدام route names اللي عندك في الـ web.php
-            'success_url' => route('front.donate_success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('front.donate_cancel'),
-        ]);
+                'success_url' => route('front.donate_success') . '?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('front.donate_cancel') . '?donation=' . $payment->id,
+            ]);
+        } catch (ApiErrorException $e) {
+            Log::error('Stripe checkout failed', ['payment' => $payment->id, 'error' => $e->getMessage()]);
+            $payment->update(['status' => 'canceled']);
+            flash()->error(__('Payment could not be started. Please try again.'));
+
+            return back();
+        }
+
+        $payment->update(['transaction_number' => $session->id]);
 
         return redirect()->away($session->url);
     }
@@ -70,52 +100,84 @@ class PaymentController extends Controller
     public function donate_success(Request $request)
     {
         $sessionId = $request->get('session_id');
-        if (!$sessionId) abort(404);
+        abort_unless($sessionId, 404);
 
         Stripe::setApiKey(config('services.stripe.secret'));
-        $session = StripeSession::retrieve($sessionId);
+
+        try {
+            $session = StripeSession::retrieve($sessionId);
+        } catch (ApiErrorException $e) {
+            abort(404);
+        }
 
         if ($session->payment_status !== 'paid') {
-            return abort(403, 'Payment not completed');
+            flash()->warning(__('Payment not completed.'));
+
+            return redirect()->route('front.index');
         }
 
-        $paymentId = $session->metadata->donation_id;
-        $payment = Payment::findOrFail($paymentId);
+        $this->markCompleted($session->metadata->donation_id ?? null, $session->payment_intent ?? $session->id);
 
-        if ($payment->status !== 'completed') {
-            $payment->update([
-                'status' => 'completed',
-                'transaction_number' => $session->payment_intent // الرقم الحقيقي من سترايب
-            ]);
-        }
+        flash()->success(__('Thank you! Your donation was received successfully.'));
 
-        flash()->success('Donation Done Successfully');
-        return redirect()->route('front.index'); // أو المكان اللي بدك اياه
+        return redirect()->route('front.index');
+    }
+
+    public function donate_cancel(Request $request)
+    {
+        Payment::where('id', $request->get('donation'))
+            ->where('status', 'processing')
+            ->update(['status' => 'canceled']);
+
+        flash()->info(__('Donation canceled.'));
+
+        return redirect()->route('front.donations');
     }
 
     public function handleWebhook(Request $request)
-{
-    $payload = $request->all();
-    $event = $payload['type'];
+    {
+        $secret = config('services.stripe.webhook_secret');
 
-    // إذا كانت العملية نجحت في سترايب
-    if ($event == 'checkout.session.completed') {
-        $session = $payload['data']['object'];
-        
-        // بنطلع الـ Payment ID اللي خزناه في الـ metadata وقت الدفع
-        $paymentId = $session['metadata']['payment_id'] ?? null;
+        if (! $secret) {
+            Log::warning('Stripe webhook received but STRIPE_WEBHOOK_SECRET is not set.');
 
-        if ($paymentId) {
-            $payment = Payment::find($paymentId);
-            if ($payment) {
-                $payment->update([
-                    'status' => 'completed',
-                    'transaction_number' => $session['id']
-                ]);
-            }
+            return response()->json(['error' => 'Webhook not configured'], 503);
         }
+
+        try {
+            $event = Webhook::constructEvent(
+                $request->getContent(),
+                $request->header('Stripe-Signature', ''),
+                $secret
+            );
+        } catch (UnexpectedValueException|SignatureVerificationException $e) {
+            return response()->json(['error' => 'Invalid payload'], 400);
+        }
+
+        $session = $event->data->object;
+
+        if ($event->type === 'checkout.session.completed' && ($session->payment_status ?? null) === 'paid') {
+            $this->markCompleted($session->metadata->donation_id ?? null, $session->payment_intent ?? $session->id);
+        }
+
+        if ($event->type === 'checkout.session.expired') {
+            Payment::where('id', $session->metadata->donation_id ?? null)
+                ->where('status', 'processing')
+                ->update(['status' => 'canceled']);
+        }
+
+        return response()->json(['status' => 'success']);
     }
 
-    return response()->json(['status' => 'success']);
-}
+    private function markCompleted($paymentId, ?string $transaction): void
+    {
+        $payment = Payment::find($paymentId);
+
+        if ($payment && $payment->status !== 'completed') {
+            $payment->update([
+                'status' => 'completed',
+                'transaction_number' => $transaction ?? $payment->transaction_number,
+            ]);
+        }
+    }
 }

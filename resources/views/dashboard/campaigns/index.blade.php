@@ -51,7 +51,7 @@
                                         <td class="px-6 py-4 text-center">
                                             {{-- <img width="100px" src="{{ asset($campaign->image->path) }}" alt=""> --}}
                                             <img class="w-24 h-16 object-cover rounded-md border"
-                                                src="{{ asset($campaign->image->path ?? 'default/default-campaign.png') }}"
+                                                src="{{ asset($campaign->image->path ?? 'uploads/default/slider.png') }}"
                                                 alt="campaign image">
 
                                         </td>

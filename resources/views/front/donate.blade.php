@@ -25,7 +25,7 @@
                         <h1 class="display-6 mb-4">{{ $campaign->title_trans }}</h1>
                         <p class="fs-5 mb-4">{{ $campaign->content_trans }}</p>
                         <div>
-                            <img class="w-25" src="{{ asset($campaign->image->path) }}" alt="">
+                            <img class="w-25" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.png') }}" alt="">
                             @foreach ($campaign->gallery as $item)
                                 <img class="w-25" src="{{ asset($item->path) }}" alt="">
                             @endforeach
@@ -49,7 +49,7 @@
                                     <div class="form-floating">
                                         <input type="email" name="email" class="form-control" id="email"
                                             placeholder="Your Email" value="{{ Auth::user()->email ?? '' }}">
-                                        <label for="email">"Your Email</label>
+                                        <label for="email">Your Email</label>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -77,25 +77,25 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="form-floating">
-                                        <input type="text" name="custom_amount" class="form-control" id="name"
-                                            placeholder="Custom Amount">
-                                        <label for="name">Custom Amount</label>
+                                        <input type="number" min="1" step="1" name="custom_amount" class="form-control" id="custom_amount"
+                                            placeholder="Custom Amount" value="{{ old('custom_amount') }}">
+                                        <label for="custom_amount">Custom Amount</label>
                                     </div>
                                 </div>
-                                <label><input type="checkbox" name="anonymous" value="1">Anonymous
-                                    Donation</label>
                                 <div class="col-12">
-                                    <h5>Payment Gateway</h5>
-                                    <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                                        <input type="radio" class="btn-check" name="payment_gateway"
-                                            id="payment_gateway1" value="stripe" autocomplete="off" checked>
-                                        <label class="btn btn-light" for="payment_gateway1">Stripe</label>
-
-                                        <input type="radio" class="btn-check" name="payment_gateway"
-                                            id="payment_gateway2" value="paypal" autocomplete="off">
-                                        <label class="btn btn-light" for="payment_gateway2"> PayPal</label>
-                                    </div>
+                                    <label><input type="checkbox" name="anonymous" value="1" class="me-2">Anonymous
+                                        Donation</label>
                                 </div>
+                                @if ($errors->any())
+                                    <div class="col-12">
+                                        <div class="alert alert-danger mb-0 text-start">
+                                            @foreach ($errors->all() as $error)
+                                                <div>{{ $error }}</div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                                <input type="hidden" name="payment_gateway" value="stripe">
                                 <div class="col-12">
                                     <button class="btn btn-secondary py-3 w-100" type="submit">Donate Now</button>
                                 </div>
@@ -135,7 +135,7 @@
     <Script>
         const custom_amount = document.querySelector('#custom_amount')
         const fixed_amount = document.querySelectorAll('[name=fixed_amount]')
-        custom_amount.onkeyup = () => {
+        custom_amount.oninput = () => {
             if (custom_amount.value.length >= 0) {
                 fixed_amount.forEach(el => {
                     el.checked = false

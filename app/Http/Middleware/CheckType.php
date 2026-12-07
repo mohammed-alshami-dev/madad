@@ -16,7 +16,9 @@ class CheckType
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->type !== 'admin') return redirect('/');
+        if (Auth::user()?->type !== 'admin') {
+            return redirect()->route('front.index');
+        }
         return $next($request);
     }
 }

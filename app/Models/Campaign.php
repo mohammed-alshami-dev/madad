@@ -20,7 +20,12 @@ class Campaign extends Model
 
     public function image(): MorphOne
     {
-        return $this->morphOne(Image::class, 'imageable');
+        return $this->morphOne(Image::class, 'imageable')->whereNull('type');
+    }
+
+    public function images(): MorphMany
+    {
+        return $this->morphMany(Image::class, 'imageable');
     }
 
     public function gallery(): MorphMany
@@ -42,8 +47,17 @@ class Campaign extends Model
         ];
     }
 
+    public function getProgressAttribute(): int
+    {
+        if (! $this->goal || $this->goal <= 0) {
+            return 0;
+        }
+
+        return (int) min(100, round(($this->raised / $this->goal) * 100));
+    }
+
     public function getRaisedAttribute()
     {
-        return $this->donations->sum('amount');
+        return (float) $this->donations->where('status', 'completed')->sum('amount');
     }
 }

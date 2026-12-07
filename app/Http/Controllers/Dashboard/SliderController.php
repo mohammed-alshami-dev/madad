@@ -114,9 +114,11 @@ class SliderController extends Controller
             ],
         ]);
         if ($request->hasFile('image')) {
-            File::delete(public_path($slider->image->path));
+            if ($slider->image) {
+                File::delete(public_path($slider->image->path));
+            }
             $path = $request->file('image')->store('uploads/sliders', 'custom');
-            $slider->image()->update([
+            $slider->image()->updateOrCreate([], [
                 'path' => $path,
             ]);
         }
@@ -132,8 +134,10 @@ class SliderController extends Controller
      */
     public function destroy(Slider $slider)
     {
-        File::delete(public_path($slider->image->path));
-        $slider->image()->delete();
+        if ($slider->image) {
+            File::delete(public_path($slider->image->path));
+            $slider->image()->delete();
+        }
         $slider->delete();
 
         flash()->warning('Slider Deleted Successfully ');
