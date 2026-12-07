@@ -33,8 +33,8 @@
             del_btns.forEach(el => {
                 el.onclick = (e) => {
                     e.preventDefault();
-                    if (confirm('Are you sure?!')) {
-                        axios.get(el.href)
+                    if (confirm(@json(__('admin.confirm_delete')))) {
+                        axios.delete(el.href)
                             .then((res) => {
                                 if (res.data.status) {
                                     el.previousElementSibling.remove()

@@ -14,7 +14,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::latest()->paginate(env('PAGE_SIZE'));
+        $categories = Category::latest()->paginate(config('app.page_size'));
         return view('dashboard.categories.index', compact('categories'));
     }
 
@@ -45,7 +45,7 @@ class CategoryController extends Controller
             ],
         ]);
 
-        flash()->success('Category Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.categories.index');
@@ -78,7 +78,7 @@ class CategoryController extends Controller
             ],
         ]);
 
-        flash()->info('Category Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.categories.index');
@@ -89,9 +89,15 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        if ($category->campaigns()->exists()) {
+            flash()->error(__('admin.category_has_campaigns'));
+
+            return redirect()->route('dashboard.categories.index');
+        }
+
         $category->delete();
 
-        flash()->warning('Category Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.categories.index');

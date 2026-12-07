@@ -60,7 +60,7 @@
                                         </td>
                                         <td class="px-6 py-4 text-center">
                                             <x-primary-button x-data=""
-                                                x-on:click.prevent="$dispatch('open-modal', 'show-message-{{ $message->id }}')">{{ __('Show Message') }}</x-primary-button>
+                                                x-on:click.prevent="$dispatch('open-modal', 'show-message-{{ $message->id }}')">{{ __('admin.show_message') }}</x-primary-button>
 
                                             <x-modal name="show-message-{{ $message->id }}" focusable>
                                                 <form method="post"
@@ -70,20 +70,25 @@
                                                     @method('delete')
 
                                                     <h2 class="text-lg font-medium text-gray-900">
-                                                        {{ __(" The Message it's ") }}
+                                                        {{ $message->subject }}
                                                     </h2>
+                                                    <p class="text-sm text-gray-500">{{ $message->name }} &lt;<span dir="ltr">{{ $message->email }}</span>&gt; · {{ $message->created_at->format('Y-m-d H:i') }}</p>
 
-                                                    <p class="mt-1 text-lg text-gray-600">
+                                                    <p class="mt-4 text-gray-700 whitespace-pre-line">
                                                         {{ $message->message }}
                                                     </p>
 
                                                     <div class="mt-6 flex justify-end">
+                                                        <a href="mailto:{{ $message->email }}?subject={{ rawurlencode('Re: ' . $message->subject) }}"
+                                                            class="inline-flex items-center px-4 py-2 bg-emerald-600 rounded-md text-xs text-white uppercase tracking-widest hover:bg-emerald-700 me-3">
+                                                            <i class="fa-solid fa-reply me-2"></i>{{ __('admin.reply') }}
+                                                        </a>
                                                         <x-secondary-button x-on:click="$dispatch('close')">
-                                                            {{ __('Cancel') }}
+                                                            {{ __('admin.close') }}
                                                         </x-secondary-button>
 
                                                         <x-danger-button class="ms-3">
-                                                            {{ __('Delete Message') }}
+                                                            {{ __('admin.delete') }}
                                                         </x-danger-button>
                                                     </div>
                                                 </form>
@@ -94,12 +99,13 @@
                                     <tr
                                         class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                                         <td colspan="6" class="px-6 py-4">
-                                            Nooooooooo Data
+                                            {{ __('admin.no_data') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
+                        <div class="p-4">{{ $messages->links('pagination::tailwind') }}</div>
                     </div>
                 </div>
             </div>

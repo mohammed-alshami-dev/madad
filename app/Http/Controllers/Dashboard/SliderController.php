@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Slider;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class SliderController extends Controller
 {
@@ -14,7 +13,7 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = Slider::with('image')->latest()->paginate(env('PAGE_SIZE'));
+        $sliders = Slider::with('image')->latest()->paginate(config('app.page_size'));
         return view('dashboard.sliders.index', compact('sliders'));
     }
 
@@ -38,7 +37,7 @@ class SliderController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
-            'image' => 'required',
+            'image' => 'required|image|max:4096',
         ]);
 
         $slider = Slider::create([
@@ -66,7 +65,7 @@ class SliderController extends Controller
             'path' => $path,
         ]);
 
-        flash()->success('Slider Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.sliders.index');
@@ -92,6 +91,7 @@ class SliderController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
+            'image' => 'nullable|image|max:4096',
         ]);
 
         $slider->update([
@@ -112,10 +112,11 @@ class SliderController extends Controller
                 'en' => $request->btn2_text_en,
                 'ar' => $request->btn2_text_ar
             ],
+            'btn2_link' => $request->btn2_link,
         ]);
         if ($request->hasFile('image')) {
             if ($slider->image) {
-                File::delete(public_path($slider->image->path));
+                delete_upload($slider->image->path);
             }
             $path = $request->file('image')->store('uploads/sliders', 'custom');
             $slider->image()->updateOrCreate([], [
@@ -123,7 +124,7 @@ class SliderController extends Controller
             ]);
         }
 
-        flash()->info('Slider Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.sliders.index');
@@ -135,12 +136,12 @@ class SliderController extends Controller
     public function destroy(Slider $slider)
     {
         if ($slider->image) {
-            File::delete(public_path($slider->image->path));
+            delete_upload($slider->image->path);
             $slider->image()->delete();
         }
         $slider->delete();
 
-        flash()->warning('Slider Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.sliders.index');

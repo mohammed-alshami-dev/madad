@@ -63,3 +63,18 @@ if (! function_exists('resolve_link')) {
         return \Illuminate\Support\Facades\Route::has($link) ? route($link) : $link;
     }
 }
+
+if (! function_exists('delete_upload')) {
+    /**
+     * Delete a file the dashboard uploaded under public/uploads. Ignores icon classes,
+     * empty values and the shared default images.
+     */
+    function delete_upload(?string $path): void
+    {
+        if (! $path || ! str_starts_with($path, 'uploads/') || str_starts_with($path, 'uploads/default/') || str_contains($path, '..')) {
+            return;
+        }
+
+        \Illuminate\Support\Facades\File::delete(public_path($path));
+    }
+}

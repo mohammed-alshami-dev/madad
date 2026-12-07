@@ -66,7 +66,7 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
         Route::resource('sliders', SliderController::class);
         Route::resource('categories', CategoryController::class);
         Route::resource('campaigns', CampaignController::class);
-        Route::get('campaigns/{campaign}/delete/{image}', [CampaignController::class, 'delete_image'])->name('delete_image');
+        Route::delete('campaigns/{campaign}/images/{image}', [CampaignController::class, 'delete_image'])->name('delete_image');
         Route::resource('services', ServiceController::class);
         Route::resource('statistics', StatisticController::class);
         Route::resource('events', EventController::class);
@@ -84,7 +84,7 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
             ->name('donations');
         Route::get('settings', [DashboardController::class, 'settings'])
             ->name('settings');
-        Route::put('settings', [DashboardController::class, 'settings_update']);
+        Route::put('settings', [DashboardController::class, 'settings_update'])->name('settings.update');
     });
     require __DIR__ . '/auth.php';
 });

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Statistic;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class StatisticController extends Controller
 {
@@ -14,7 +13,7 @@ class StatisticController extends Controller
      */
     public function index()
     {
-        $statistics = Statistic::latest()->paginate(env('PAGE_SIZE'));
+        $statistics = Statistic::latest()->paginate(config('app.page_size'));
         return view('dashboard.statistics.index', compact('statistics'));
     }
 
@@ -41,7 +40,7 @@ class StatisticController extends Controller
             'title_en' => 'required',
             'title_ar' => 'required',
             'number' => 'required',
-            'icon' => 'required',
+            'icon' => 'required|image|max:4096',
         ]);
 
         $path = $request->file('icon')->store('uploads/statistics', 'custom');
@@ -54,7 +53,7 @@ class StatisticController extends Controller
             'number' => $request->number,
             'icon' => $path,
         ]);
-        flash()->success('Statistic Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.statistics.index');
@@ -89,7 +88,7 @@ class StatisticController extends Controller
             'number' => $request->number,
         ]);
         if ($request->hasFile('icon')) {
-            File::delete(public_path($statistic->icon));
+            delete_upload($statistic->icon);
             $path = $request->file('icon')->store('uploads/statistics', 'custom');
             $statistic->update([
                 'icon' => $path ?? $statistic->icon,
@@ -97,12 +96,12 @@ class StatisticController extends Controller
         }
 
         //    if ($request->hasFile('icon')) {
-        //         File::delete(public_path($statistic->icon));
+        //         delete_upload($statistic->icon);
         //         $path = $request->file('icon')->store('uploads/statistics', 'custom');
         //         $statistic->update(['path' => $path]);
         //     }
 
-        flash()->info('Statistic Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.statistics.index');
@@ -113,9 +112,10 @@ class StatisticController extends Controller
      */
     public function destroy(Statistic $statistic)
     {
+        delete_upload($statistic->icon);
         $statistic->delete();
 
-        flash()->warning('Statistic Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.statistics.index');

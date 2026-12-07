@@ -34,7 +34,7 @@
                 <img class="mt-1 w-24 h-16 object-cover rounded-md border" src="{{ asset($item->path) }}"
                     alt="slider image">
                 <a href="{{ route('dashboard.delete_image', [$campaign->id, $item->id]) }}" type="submit"
-                    onclick="return confirm('Are you sure!?')"
+                    onclick="return confirm(@js(__('admin.confirm_delete')))"
                     class="w-6 h-6 flex items-center justify-center bg-gradient-to-br from-red-500 to-red-700 text-white rounded-md shadow hover:scale-105 transition del_image">
                     <i class="fas fa-trash"></i>
                 </a>
@@ -82,8 +82,8 @@
     <div class="mt-4">
         <x-input-label for="status" :value="__('admin.status')" />
         <x-select id="status" class="block mt-1 w-full" name="status" :value="old('status', $campaign->status)" required>
-            <option @selected(old('status', $campaign->status) == 'active') value="active">Active</option>
-            <option @selected(old('status', $campaign->status) == 'inactive') value="inactive">Inactive</option>
+            <option @selected(old('status', $campaign->status) == 'active') value="active">{{ __('admin.active') }}</option>
+            <option @selected(old('status', $campaign->status) == 'inactive') value="inactive">{{ __('admin.inactive') }}</option>
         </x-select>
         <x-input-error :messages="$errors->get('status')" class="mt-2" />
     </div>

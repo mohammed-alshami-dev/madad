@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class EventController extends Controller
 {
@@ -14,7 +13,7 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::latest()->paginate(env('PAGE_SIZE'));
+        $events = Event::latest()->paginate(config('app.page_size'));
         return view('dashboard.events.index', compact('events'));
     }
 
@@ -38,7 +37,7 @@ class EventController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
-            'image' => 'required',
+            'image' => 'required|image|max:4096',
             // 'hour' => 'regex:/^([01]\d|2[0-3]):([0-5]\d)$/',
             'hour' => 'date_format:H:i',
             'date' => 'date',
@@ -61,7 +60,7 @@ class EventController extends Controller
             'date' => $request->date,
             'location' => $request->location,
         ]);
-        flash()->success('Event Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.events.index');
@@ -103,7 +102,7 @@ class EventController extends Controller
             'location' => $request->location,
         ]);
         if ($request->hasFile('image')) {
-            File::delete(public_path($event->image));
+            delete_upload($event->image);
             $path = $request->file('image')->store('uploads/events', 'custom');
             $event->update([
                 'image' => $path ?? $event->image,
@@ -111,12 +110,12 @@ class EventController extends Controller
         }
 
         //    if ($request->hasFile('image')) {
-        //         File::delete(public_path($statistic->image));
+        //         delete_upload($statistic->image);
         //         $path = $request->file('image')->store('uploads/statistics', 'custom');
         //         $statistic->update(['path' => $path]);
         //     }
 
-        flash()->info('Event Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.events.index');
@@ -127,9 +126,10 @@ class EventController extends Controller
      */
     public function destroy(Event $event)
     {
+        delete_upload($event->image);
         $event->delete();
 
-        flash()->warning('Event Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.events.index');

@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('front.index') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        <span class="text-2xl font-bold text-amber-500">{{ app()->getLocale() === 'ar' ? config('app.name_ar') : config('app.name') }}</span>
                     </a>
                 </div>
 

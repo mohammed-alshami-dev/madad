@@ -7,7 +7,6 @@ use App\Models\Campaign;
 use App\Models\Category;
 use App\Models\Image;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class CampaignController extends Controller
 {
@@ -16,7 +15,7 @@ class CampaignController extends Controller
      */
     public function index()
     {
-        $campaigns = Campaign::with('image')->latest()->paginate(env('PAGE_SIZE'));
+        $campaigns = Campaign::with('image')->latest()->paginate(config('app.page_size'));
         return view('dashboard.campaigns.index', compact('campaigns'));
     }
 
@@ -42,9 +41,12 @@ class CampaignController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
-            'goal' => 'required',
+            'goal' => 'required|numeric|min:1|max:100000000',
+            'status' => 'required|in:active,inactive',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'required',
+            'image' => 'required|image|max:4096',
+            'gallery' => 'nullable|array|max:12',
+            'gallery.*' => 'image|max:4096',
         ]);
 
         $campaign = Campaign::create([
@@ -66,8 +68,8 @@ class CampaignController extends Controller
             'path' => $path,
         ]);
 
-        if ($request->has('gallery')) {
-            foreach ($request->gallery as $img) {
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $img) {
                 $path = $img->store('uploads/campaigns', 'custom');
                 $campaign->gallery()->create([
                     'path' => $path,
@@ -76,7 +78,7 @@ class CampaignController extends Controller
             }
         }
         // @dd($campaign->status);
-        flash()->success('Campaign Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.campaigns.index');
@@ -103,8 +105,12 @@ class CampaignController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
-            'goal' => 'required',
+            'goal' => 'required|numeric|min:1|max:100000000',
+            'status' => 'required|in:active,inactive',
             'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|max:4096',
+            'gallery' => 'nullable|array|max:12',
+            'gallery.*' => 'image|max:4096',
         ]);
 
         $campaign->update([
@@ -122,7 +128,7 @@ class CampaignController extends Controller
         ]);
         if ($request->hasFile('image')) {
             if ($campaign->image) {
-                File::delete(public_path($campaign->image->path));
+                delete_upload($campaign->image->path);
             }
             $path = $request->file('image')->store('uploads/campaigns', 'custom');
             $campaign->image()->updateOrCreate([], [
@@ -130,17 +136,15 @@ class CampaignController extends Controller
             ]);
         }
 
-        if ($request->has('gallery')) {
-            foreach ($request->gallery as $img) {
-                File::delete(public_path($campaign->gallery->path));
-                $path = $img->store('uploads/campaigns', 'custom');
-                $campaign->gallery()->update([
-                    'path' => $path,
-                    'type' => 'gallery',
-                ]);
-            }
+        // New gallery photos are added to the existing ones; single photos are removed from the edit form.
+        foreach ($request->file('gallery', []) as $img) {
+            $campaign->gallery()->create([
+                'path' => $img->store('uploads/campaigns', 'custom'),
+                'type' => 'gallery',
+            ]);
         }
-        flash()->info('Campaign Updated Successfully ');
+
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.campaigns.index');
@@ -151,13 +155,20 @@ class CampaignController extends Controller
      */
     public function destroy(Campaign $campaign)
     {
+        // Keep the donation history intact: a campaign that received money is closed, not deleted.
+        if ($campaign->donations()->where('status', 'completed')->exists()) {
+            flash()->error(__('admin.campaign_has_donations'));
+
+            return redirect()->route('dashboard.campaigns.index');
+        }
+
         foreach ($campaign->images as $image) {
-            File::delete(public_path($image->path));
+            delete_upload($image->path);
             $image->delete();
         }
         $campaign->delete();
 
-        flash()->warning('Campaign Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.campaigns.index');
@@ -170,11 +181,8 @@ class CampaignController extends Controller
             404
         );
 
-        File::delete(public_path($image->path));
+        delete_upload($image->path);
         $image->delete();
-        return [
-            'status' => true,
-            'messages' => 'Image deleted successfully'
-        ];
+        return response()->json(['status' => true]);
     }
 }

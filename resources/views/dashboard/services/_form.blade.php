@@ -15,26 +15,31 @@
         <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
     </div>
 </div>
-<!-- Icon -->
-<div class="mt-4">
-    <x-input-label for="icon" :value="__('admin.icon')" />
-    <x-text-input id="icon" class="block mt-1 w-full" type="file" name="icon" :value="old('icon', $service->icon)" />
-    @if ($service && $service->icon)
-        <img class="mt-1 w-24 h-16 object-cover rounded-md border" src="{{ asset($service->icon) }}"
-            alt="service image">
-    @endif
-    <x-input-error :messages="$errors->get('icon')" class="mt-2" />
+<!-- Icon: Font Awesome class or uploaded image -->
+@php $isIconClass = \Illuminate\Support\Str::startsWith((string) $service->icon, 'fa'); @endphp
+<div class="grid grid-cols-2 gap-4">
+    <div class="mt-4">
+        <x-input-label for="icon_class" :value="__('admin.icon_class')" />
+        <x-text-input id="icon_class" class="block mt-1 w-full" type="text" name="icon_class" dir="ltr"
+            placeholder="fa-solid fa-bowl-food" :value="old('icon_class', $isIconClass ? $service->icon : '')" />
+        <p class="text-xs text-gray-500 mt-1">{{ __('admin.icon_class_help') }}</p>
+        <x-input-error :messages="$errors->get('icon_class')" class="mt-2" />
+    </div>
+    <div class="mt-4">
+        <x-input-label for="icon" :value="__('admin.icon_image')" />
+        <x-text-input id="icon" class="block mt-1 w-full" type="file" name="icon" accept="image/*" />
+        <x-input-error :messages="$errors->get('icon')" class="mt-2" />
+    </div>
 </div>
-<!-- Icon -->
-{{-- <div class="mt-4">
-        <x-input-label for="image" :value="__('admin.image')" />
-        <x-text-input id="image" class="block mt-1 w-full" type="file" name="image" :value="old('image', $service->image)" />
-        @if ($service && $service->image)
-            <img class="mt-1 w-24 h-16 object-cover rounded-md border" src="{{ asset($service->icon ?? 'uploads/default/slider.png') }}"
-                alt="service image">
+@if ($service->icon)
+    <div class="mt-2">
+        @if ($isIconClass)
+            <i class="{{ $service->icon }} fa-2x text-gray-700"></i>
+        @else
+            <img class="w-16 h-16 object-contain rounded-md border" src="{{ asset($service->icon) }}" alt="">
         @endif
-        <x-input-error :messages="$errors->get('image')" class="mt-2" />
-    </div> --}}
+    </div>
+@endif
 <!-- Content -->
 <div class="grid grid-cols-2 gap-4">
     <!-- English Content -->

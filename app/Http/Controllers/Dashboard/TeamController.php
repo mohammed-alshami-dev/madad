@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Team;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class TeamController extends Controller
 {
@@ -14,7 +13,7 @@ class TeamController extends Controller
      */
     public function index()
     {
-        $teams = Team::latest()->paginate(env('PAGE_SIZE'));
+        $teams = Team::latest()->paginate(config('app.page_size'));
         return view('dashboard.teams.index', compact('teams'));
     }
 
@@ -48,7 +47,7 @@ youTube
             'title_ar' => 'required',
             'position_en' => 'required',
             'position_ar' => 'required',
-            'image' => 'required',
+            'image' => 'required|image|max:4096',
 
         ]);
 
@@ -70,7 +69,7 @@ youTube
             'linkedIn' => $request->linkedIn,
             'youTube' => $request->youTube,
         ]);
-        flash()->success('Team Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.teams.index');
@@ -114,7 +113,7 @@ youTube
             'youTube' => $request->youTube ?? '',
         ]);
         if ($request->hasFile('image')) {
-            File::delete(public_path($team->image));
+            delete_upload($team->image);
             $path = $request->file('image')->store('uploads/teams', 'custom');
             $team->update([
                 'image' => $path ?? $team->image,
@@ -122,12 +121,12 @@ youTube
         }
 
         //    if ($request->hasFile('image')) {
-        //         File::delete(public_path($statistic->image));
+        //         delete_upload($statistic->image);
         //         $path = $request->file('image')->store('uploads/statistics', 'custom');
         //         $statistic->update(['path' => $path]);
         //     }
 
-        flash()->info('Team Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.teams.index');
@@ -138,9 +137,10 @@ youTube
      */
     public function destroy(Team $team)
     {
+        delete_upload($team->image);
         $team->delete();
 
-        flash()->warning('Team Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.teams.index');

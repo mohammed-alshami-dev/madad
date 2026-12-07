@@ -34,6 +34,12 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight inline justify-between">
                 {{ __('admin.donations') }}
             </h2>
+            <div class="flex gap-2 text-sm">
+                @foreach (['' => __('admin.all'), 'completed' => __('front.status_completed'), 'processing' => __('front.status_processing'), 'canceled' => __('front.status_canceled')] as $value => $label)
+                    <a href="{{ route('dashboard.donations', array_filter(['status' => $value])) }}"
+                        class="px-3 py-1 rounded {{ request('status', '') === $value ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700' }}">{{ $label }}</a>
+                @endforeach
+            </div>
         </div>
 
     </x-slot>
@@ -80,20 +86,16 @@
                                             {{ $donation->id }}
                                         </th>
                                         <td class="px-6 py-4 text-left font-medium">
-                                            {{ $donation->donor->name }}
+                                            {{ $donation->donor?->name ?? __('admin.anonymous') }}
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
-                                            {{ $donation->campaign->title_trans }}
+                                            {{ $donation->campaign?->title_trans ?? '—' }}
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
-                                            ${{ $donation->amount }}
+                                            <span dir="ltr">{{ money($donation->amount) }}</span>
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
-                                            <span
-                                                class="capitalize
-                                            {{ $donation->status }} px-1 py-0.5 rounded">
-                                                {{ $donation->status }}
-                                            </span>
+                                            @include('dashboard.partials.status', ['status' => $donation->status])
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
                                             <span
@@ -111,12 +113,13 @@
                                     <tr
                                         class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                                         <td colspan="6" class="px-6 py-4">
-                                            Nooooooooo Data
+                                            {{ __('admin.no_data') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
+                        <div class="p-4">{{ $donations->links('pagination::tailwind') }}</div>
                     </div>
                 </div>
             </div>

@@ -75,7 +75,7 @@
                                                     method="POST">
                                                     @csrf
                                                     @method('delete')
-                                                    <button type="submit" onclick="return confirm('Are you sure!?')"
+                                                    <button type="submit" onclick="return confirm(@js(__('admin.confirm_delete')))"
                                                         class="w-9 h-9 flex items-center justify-center bg-gradient-to-br from-red-500 to-red-700 text-white rounded-md shadow hover:scale-105 transition">
                                                         <i class="fas fa-trash"></i>
                                                     </button>
@@ -87,12 +87,13 @@
                                     <tr
                                         class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                                         <td colspan="6" class="px-6 py-4">
-                                            Nooooooooo Data
+                                            {{ __('admin.no_data') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
+                        <div class="p-4">{{ $events->links('pagination::tailwind') }}</div>
                     </div>
                 </div>
             </div>

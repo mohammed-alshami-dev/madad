@@ -53,11 +53,11 @@
                                             {{ $donor->email }}
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
-                                            {{ $donor->donations->count() }}
+                                            {{ $donor->donations->where('status', 'completed')->count() }}
                                         </td>
                                         <td class="px-6 py-4 text-left font-medium">
                                             <span class="capitalize">
-                                                ${{ $donor->donations->where('status', 'completed')->sum('amount') }}
+                                                <span dir="ltr">{{ money($donor->donations->where('status', 'completed')->sum('amount')) }}</span>
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 text-center">
@@ -68,12 +68,13 @@
                                     <tr
                                         class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                                         <td colspan="6" class="px-6 py-4">
-                                            Nooooooooo Data
+                                            {{ __('admin.no_data') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
+                        <div class="p-4">{{ $donors->links('pagination::tailwind') }}</div>
                     </div>
                 </div>
             </div>

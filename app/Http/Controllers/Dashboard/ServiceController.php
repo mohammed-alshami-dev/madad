@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class ServiceController extends Controller
 {
@@ -14,7 +13,7 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $services = Service::latest()->paginate(env('PAGE_SIZE'));
+        $services = Service::latest()->paginate(config('app.page_size'));
         return view('dashboard.services.index', compact('services'));
     }
 
@@ -38,10 +37,13 @@ class ServiceController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
-            'icon' => 'required',
+            'icon_class' => ['nullable', 'required_without:icon', 'string', 'max:100', 'regex:/^[a-z0-9 -]+$/'],
+            'icon' => 'nullable|required_without:icon_class|image|max:2048',
         ]);
 
-        $path = $request->file('icon')->store('uploads/services', 'custom');
+        $path = $request->hasFile('icon')
+            ? $request->file('icon')->store('uploads/services', 'custom')
+            : trim($request->icon_class);
 
         $service = Service::create([
             'title' => [
@@ -54,7 +56,7 @@ class ServiceController extends Controller
             ],
             'icon' => $path,
         ]);
-        flash()->success('Service Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.services.index');
@@ -80,6 +82,8 @@ class ServiceController extends Controller
             'title_ar' => 'required',
             'content_en' => 'required',
             'content_ar' => 'required',
+            'icon_class' => ['nullable', 'string', 'max:100', 'regex:/^[a-z0-9 -]+$/'],
+            'icon' => 'nullable|image|max:2048',
         ]);
 
         $service->update([
@@ -93,20 +97,20 @@ class ServiceController extends Controller
             ],
         ]);
         if ($request->hasFile('icon')) {
-            File::delete(public_path($service->icon));
-            $path = $request->file('icon')->store('uploads/services', 'custom');
-            $service->update([
-                'icon' => $path ?? $service->icon,
-            ]);
+            delete_upload($service->icon);
+            $service->update(['icon' => $request->file('icon')->store('uploads/services', 'custom')]);
+        } elseif (filled($request->icon_class) && trim($request->icon_class) !== $service->icon) {
+            delete_upload($service->icon);
+            $service->update(['icon' => trim($request->icon_class)]);
         }
 
         //    if ($request->hasFile('icon')) {
-        //         File::delete(public_path($statistic->icon));
+        //         delete_upload($statistic->icon);
         //         $path = $request->file('icon')->store('uploads/statistics', 'custom');
         //         $statistic->update(['path' => $path]);
         //     }
 
-        flash()->info('Service Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.services.index');
@@ -117,9 +121,10 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service)
     {
+        delete_upload($service->icon);
         $service->delete();
 
-        flash()->warning('Service Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.services.index');

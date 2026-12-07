@@ -48,12 +48,13 @@
                                     <tr
                                         class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
                                         <td colspan="3" class="px-6 py-4">
-                                            Nooooooooo Data
+                                            {{ __('admin.no_data') }}
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
+                        <div class="p-4">{{ $subscriptions->links('pagination::tailwind') }}</div>
                     </div>
                 </div>
             </div>

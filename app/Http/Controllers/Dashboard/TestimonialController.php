@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class TestimonialController extends Controller
 {
@@ -14,7 +13,7 @@ class TestimonialController extends Controller
      */
     public function index()
     {
-        $testimonials = Testimonial::latest()->paginate(env('PAGE_SIZE'));
+        $testimonials = Testimonial::latest()->paginate(config('app.page_size'));
         return view('dashboard.testimonials.index', compact('testimonials'));
     }
 
@@ -42,7 +41,7 @@ class TestimonialController extends Controller
             'title_en' => 'required',
             'title_ar' => 'required',
             'review' => 'required',
-            'image' => 'required',
+            'image' => 'required|image|max:4096',
         ]);
 
         $path = $request->file('image')->store('uploads/testimonials', 'custom');
@@ -57,7 +56,7 @@ class TestimonialController extends Controller
             'review' => $request->review,
             'rate' => $request->rate,
         ]);
-        flash()->success('Testimonial Added Successfully ');
+        flash()->success(__('admin.added'));
 
         return redirect()
             ->route('dashboard.testimonials.index');
@@ -94,7 +93,7 @@ class TestimonialController extends Controller
             'rate' => $request->rate,
         ]);
         if ($request->hasFile('image')) {
-            File::delete(public_path($testimonial->image));
+            delete_upload($testimonial->image);
             $path = $request->file('image')->store('uploads/testimonials', 'custom');
             $testimonial->update([
                 'image' => $path ?? $testimonial->image,
@@ -102,12 +101,12 @@ class TestimonialController extends Controller
         }
 
         //    if ($request->hasFile('image')) {
-        //         File::delete(public_path($statistic->image));
+        //         delete_upload($statistic->image);
         //         $path = $request->file('image')->store('uploads/statistics', 'custom');
         //         $statistic->update(['path' => $path]);
         //     }
 
-        flash()->info('Testimonial Updated Successfully ');
+        flash()->success(__('admin.updated'));
 
         return redirect()
             ->route('dashboard.testimonials.index');
@@ -118,9 +117,10 @@ class TestimonialController extends Controller
      */
     public function destroy(Testimonial $testimonial)
     {
+        delete_upload($testimonial->image);
         $testimonial->delete();
 
-        flash()->warning('Testimonial Deleted Successfully ');
+        flash()->success(__('admin.deleted'));
 
         return redirect()
             ->route('dashboard.testimonials.index');
