@@ -108,4 +108,42 @@ return [
     'credits_author' => 'تصوير',
     'credits_modified' => 'تم تغيير الحجم/القص',
     'photo_credits' => 'حقوق الصور',
+
+    // Inner pages
+    'all' => 'الكل',
+    'page_of' => 'صفحة',
+    'campaigns_intro' => 'اختر الحملة الأقرب إلى قلبك. كل حملة لها هدف محدد، وتظهر نسبة ما تم جمعه فور تأكيد كل تبرع.',
+    'no_events' => 'لا توجد فعاليات قادمة حالياً.',
+    'no_items' => 'لا يوجد محتوى هنا بعد.',
+    'campaign_about' => 'عن الحملة',
+    'campaign_gallery' => 'صور من الحملة',
+    'campaign_progress' => 'تقدّم الحملة',
+    'campaign_remaining' => 'المتبقي للهدف',
+    'campaign_reached' => 'وصلت الحملة إلى هدفها، شكراً لكل من ساهم. ما زال بإمكانك التبرع لدعم المزيد من العائلات.',
+    'campaign_donations_count' => 'عدد التبرعات',
+    'donate_to_campaign' => 'تبرّع لهذه الحملة',
+    'secure_payment_note' => 'ستنتقل إلى صفحة دفع آمنة عبر Stripe.',
+    'other_campaigns' => 'حملات أخرى',
+    'share_campaign' => 'شارك الحملة',
+
+    // Contact
+    'contact_label' => 'تواصل معنا',
+    'contact_title' => 'عندك سؤال أو اقتراح؟ راسلنا',
+    'contact_description' => 'نسعد بتواصلك معنا بخصوص الحملات أو التبرعات أو التطوع، وسنرد عليك في أقرب وقت.',
+    'subject' => 'الموضوع',
+    'message' => 'رسالتك',
+    'send_message' => 'إرسال الرسالة',
+    'contact_success' => 'وصلتنا رسالتك، شكراً لك! سنرد عليك قريباً.',
+
+    // Payment messages
+    'amount_required' => 'اختر مبلغ التبرع أو اكتب مبلغاً آخر.',
+    'payment_not_configured' => 'الدفع الإلكتروني غير مفعّل حالياً، حاول لاحقاً.',
+    'payment_failed' => 'تعذّر بدء عملية الدفع، حاول مرة أخرى.',
+    'payment_not_completed' => 'لم تكتمل عملية الدفع.',
+    'payment_success' => 'شكراً لك! وصل تبرعك بنجاح، وأُضيف إلى الحملة.',
+    'payment_canceled' => 'تم إلغاء التبرع. يمكنك المحاولة في أي وقت.',
+
+    // 404
+    'not_found_title' => 'الصفحة غير موجودة',
+    'not_found_text' => 'عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
 ];

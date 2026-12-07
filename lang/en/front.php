@@ -108,4 +108,42 @@ return [
     'credits_author' => 'Photo',
     'credits_modified' => 'resized/cropped',
     'photo_credits' => 'Photo credits',
+
+    // Inner pages
+    'all' => 'All',
+    'page_of' => 'Page',
+    'campaigns_intro' => 'Choose the campaign closest to your heart. Every campaign has a set goal, and its progress updates as soon as each donation is confirmed.',
+    'no_events' => 'There are no upcoming events right now.',
+    'no_items' => 'Nothing here yet.',
+    'campaign_about' => 'About the campaign',
+    'campaign_gallery' => 'Campaign photos',
+    'campaign_progress' => 'Campaign progress',
+    'campaign_remaining' => 'Left to reach the goal',
+    'campaign_reached' => 'This campaign has reached its goal. Thank you to everyone who gave! You can still donate to support more families.',
+    'campaign_donations_count' => 'Donations',
+    'donate_to_campaign' => 'Donate to this campaign',
+    'secure_payment_note' => 'You will be taken to a secure Stripe payment page.',
+    'other_campaigns' => 'Other campaigns',
+    'share_campaign' => 'Share the campaign',
+
+    // Contact
+    'contact_label' => 'Contact',
+    'contact_title' => 'Have a question or a suggestion? Write to us',
+    'contact_description' => 'We are happy to hear from you about campaigns, donations or volunteering, and we will reply as soon as we can.',
+    'subject' => 'Subject',
+    'message' => 'Your Message',
+    'send_message' => 'Send Message',
+    'contact_success' => 'We received your message. Thank you! We will get back to you soon.',
+
+    // Payment messages
+    'amount_required' => 'Please choose an amount or enter a custom one.',
+    'payment_not_configured' => 'Online payment is not available right now. Please try again later.',
+    'payment_failed' => 'The payment could not be started. Please try again.',
+    'payment_not_completed' => 'The payment was not completed.',
+    'payment_success' => 'Thank you! Your donation was received and added to the campaign.',
+    'payment_canceled' => 'The donation was canceled. You can try again any time.',
+
+    // 404
+    'not_found_title' => 'Page Not Found',
+    'not_found_text' => 'Sorry, the page you are looking for does not exist or has been moved.',
 ];

@@ -15,7 +15,7 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Open+Sans&display=swap"
         rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
@@ -280,6 +280,16 @@
 
     <!-- Template Javascript -->
     <script src="{{ asset('js/main.js') }}"></script>
+    <script>
+        // Amount pickers: typing a custom amount clears the preset buttons, and picking a preset clears the custom field.
+        document.querySelectorAll('form').forEach(form => {
+            const custom = form.querySelector('[name=custom_amount]');
+            const fixed = form.querySelectorAll('[name=fixed_amount]');
+            if (!custom || !fixed.length) return;
+            custom.addEventListener('input', () => fixed.forEach(el => { el.checked = custom.value !== '' && el.value === custom.value; }));
+            fixed.forEach(el => el.addEventListener('change', () => { custom.value = ''; }));
+        });
+    </script>
     @yield('js')
 </body>
 

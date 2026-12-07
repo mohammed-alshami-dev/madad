@@ -35,7 +35,7 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
         Route::get('/testimonials', [MainController::class, 'testimonials'])->name('testimonials');
         Route::get('/contact', [MainController::class, 'contact'])->name('contact');
         Route::get('/credits', [MainController::class, 'credits'])->name('credits');
-        Route::post('/contact', [MainController::class, 'contact_data']);
+        Route::post('/contact', [MainController::class, 'contact_data'])->middleware('throttle:5,1')->name('contact.send');
         Route::post('/subscribe', [MainController::class, 'subscribe'])->middleware('throttle:10,1')->name('subscribe');
         Route::get('/donate/{campaign}', [PaymentController::class, 'donate'])
             ->name('donate');

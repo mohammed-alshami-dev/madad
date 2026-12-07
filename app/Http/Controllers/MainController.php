@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Campaign;
+use App\Models\Category;
 use App\Models\Event;
+use App\Models\Message;
 use App\Models\Payment;
 use App\Models\Service;
 use App\Models\Slider;
@@ -23,18 +25,12 @@ class MainController extends Controller
             ->latest()
             ->take(6)
             ->get();
-        $allCampaigns = Campaign::where('status', 'active')->latest()->get(['id', 'title']);
+        $allCampaigns = $this->activeCampaignOptions();
         $events = Event::latest()->take(3)->get();
         $teams = Team::latest()->take(3)->get();
         $testimonials = Testimonial::latest()->take(6)->get();
 
-        $completed = Payment::where('status', 'completed');
-        $stats = [
-            'campaigns' => Campaign::where('status', 'active')->count(),
-            'raised' => (int) round((clone $completed)->sum('amount')),
-            'donations' => (clone $completed)->count(),
-            'donors' => (clone $completed)->whereNotNull('user_id')->distinct('user_id')->count('user_id'),
-        ];
+        $stats = $this->stats();
 
         return view('front.index', compact(
             'sliders', 'services', 'campaigns', 'allCampaigns', 'events', 'teams', 'testimonials', 'stats'
@@ -56,36 +52,63 @@ class MainController extends Controller
 
     public function about()
     {
-        return view('front.about');
+        $stats = $this->stats();
+        $teams = Team::latest()->take(3)->get();
+        $testimonials = Testimonial::latest()->take(6)->get();
+
+        return view('front.about', compact('stats', 'teams', 'testimonials'));
     }
 
     public function services()
     {
-        return view('front.services');
+        $services = Service::latest()->get();
+        $allCampaigns = $this->activeCampaignOptions();
+
+        return view('front.services', compact('services', 'allCampaigns'));
     }
 
-    public function donations()
+    public function donations(Request $request)
     {
-        return view('front.donations');
+        $categories = Category::whereHas('campaigns', fn ($q) => $q->where('status', 'active'))->get();
+        $category = $categories->firstWhere('id', (int) $request->query('category'));
+
+        $campaigns = Campaign::with(['image', 'category', 'donations'])
+            ->where('status', 'active')
+            ->when($category, fn ($q) => $q->where('category_id', $category->id))
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('front.donations', compact('campaigns', 'categories', 'category'));
     }
+
     public function events()
     {
-        return view('front.events');
+        $events = Event::orderByDesc('date')->latest()->paginate(9);
+
+        return view('front.events', compact('events'));
     }
 
     public function features()
     {
-        return view('front.features');
+        $stats = $this->stats();
+        $allCampaigns = $this->activeCampaignOptions();
+
+        return view('front.features', compact('stats', 'allCampaigns'));
     }
 
     public function teams()
     {
-        return view('front.teams');
+        $teams = Team::latest()->get();
+
+        return view('front.teams', compact('teams'));
     }
 
     public function testimonials()
     {
-        return view('front.testimonials');
+        $testimonials = Testimonial::latest()->get();
+
+        return view('front.testimonials', compact('testimonials'));
     }
 
     public function credits()
@@ -99,8 +122,37 @@ class MainController extends Controller
     {
         return view('front.contact');
     }
+
     public function contact_data(Request $request)
     {
-        dd($request->all());
+        $data = $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email:rfc|max:191',
+            'subject' => 'required|string|max:150',
+            'message' => 'required|string|max:2000',
+        ]);
+
+        Message::create($data);
+
+        flash()->success(__('front.contact_success'));
+
+        return redirect()->route('front.contact');
+    }
+
+    private function activeCampaignOptions()
+    {
+        return Campaign::where('status', 'active')->latest()->get(['id', 'title']);
+    }
+
+    private function stats(): array
+    {
+        $completed = Payment::where('status', 'completed');
+
+        return [
+            'campaigns' => Campaign::where('status', 'active')->count(),
+            'raised' => (int) round((clone $completed)->sum('amount')),
+            'donations' => (clone $completed)->count(),
+            'donors' => (clone $completed)->whereNotNull('user_id')->distinct('user_id')->count('user_id'),
+        ];
     }
 }

@@ -28,7 +28,7 @@
             @endif
         </div>
         <a href="{{ route('front.donate', $campaign->id) }}" class="h3 d-inline-block">{{ $campaign->title_trans }}</a>
-        <p>{{ \Illuminate\Support\Str::limit($campaign->content_trans, 170) }}</p>
+        <p>{{ \Illuminate\Support\Str::limit($campaign->content_trans, 160, '…', preserveWords: true) }}</p>
         <a href="{{ route('front.donate', $campaign->id) }}" class="btn btn-primary w-100 py-3 mt-auto">
             <i class="fa fa-hand-holding-heart me-2"></i>{{ __('front.donate_now') }}
         </a>

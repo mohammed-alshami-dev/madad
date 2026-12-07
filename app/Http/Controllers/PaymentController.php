@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Stripe\Checkout\Session as StripeSession;
 use Stripe\Exception\ApiErrorException;
 use Stripe\Exception\SignatureVerificationException;
@@ -19,15 +20,24 @@ class PaymentController extends Controller
 {
     public function donate(Campaign $campaign)
     {
+        abort_unless($campaign->status === 'active', 404);
+
         $campaign->load(['image', 'gallery', 'category', 'donations']);
 
-        return view('front.donate', compact('campaign'));
+        $otherCampaigns = Campaign::with(['image', 'category', 'donations'])
+            ->where('status', 'active')
+            ->whereKeyNot($campaign->id)
+            ->inRandomOrder()
+            ->take(3)
+            ->get();
+
+        return view('front.donate', compact('campaign', 'otherCampaigns'));
     }
 
     public function donate_process(Request $request)
     {
         $data = $request->validate([
-            'campaign_id' => 'required|exists:campaigns,id',
+            'campaign_id' => ['required', Rule::exists('campaigns', 'id')->where('status', 'active')],
             'fixed_amount' => 'nullable|numeric|min:1|max:100000',
             'custom_amount' => 'nullable|numeric|min:1|max:100000',
             'payment_gateway' => 'required|in:stripe',
@@ -37,7 +47,7 @@ class PaymentController extends Controller
         $amount = $data['custom_amount'] ?? $data['fixed_amount'] ?? null;
 
         if (! $amount) {
-            return back()->withErrors(['custom_amount' => __('Please choose or enter a donation amount.')])->withInput();
+            return back()->withErrors(['custom_amount' => __('front.amount_required')])->withInput();
         }
 
         $payment = Payment::create([
@@ -56,7 +66,7 @@ class PaymentController extends Controller
     {
         if (! config('services.stripe.secret')) {
             $payment->update(['status' => 'canceled']);
-            flash()->error(__('Online payment is not configured yet. Please try again later.'));
+            flash()->error(__('front.payment_not_configured'));
 
             return back();
         }
@@ -87,7 +97,7 @@ class PaymentController extends Controller
         } catch (ApiErrorException $e) {
             Log::error('Stripe checkout failed', ['payment' => $payment->id, 'error' => $e->getMessage()]);
             $payment->update(['status' => 'canceled']);
-            flash()->error(__('Payment could not be started. Please try again.'));
+            flash()->error(__('front.payment_failed'));
 
             return back();
         }
@@ -111,14 +121,14 @@ class PaymentController extends Controller
         }
 
         if ($session->payment_status !== 'paid') {
-            flash()->warning(__('Payment not completed.'));
+            flash()->warning(__('front.payment_not_completed'));
 
             return redirect()->route('front.index');
         }
 
         $this->markCompleted($session->metadata->donation_id ?? null, $session->payment_intent ?? $session->id);
 
-        flash()->success(__('Thank you! Your donation was received successfully.'));
+        flash()->success(__('front.payment_success'));
 
         return redirect()->route('front.index');
     }
@@ -129,7 +139,7 @@ class PaymentController extends Controller
             ->where('status', 'processing')
             ->update(['status' => 'canceled']);
 
-        flash()->info(__('Donation canceled.'));
+        flash()->info(__('front.payment_canceled'));
 
         return redirect()->route('front.donations');
     }

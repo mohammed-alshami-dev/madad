@@ -1,46 +1,8 @@
 /* ==========================================================================
-   Madad typography
-   Headings: "Baloo Bhaijaan 2" (rounded, warm, Arabic + Latin)
-   Body:     "Tajawal" (clean, readable, Arabic + Latin)
+   Madad styles
+   Fonts are the same as Charitize (Josefin Sans headings, defined in
+   bootstrap.min.css); this file adds numbers, RTL and design tweaks.
    ========================================================================== */
-:root {
-    --madad-font-heading: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
-    --madad-font-body: "Tajawal", "Baloo Bhaijaan 2", system-ui, sans-serif;
-    --bs-body-font-family: var(--madad-font-body);
-    --bs-font-sans-serif: var(--madad-font-body);
-}
-
-body,
-p,
-input,
-textarea,
-select,
-.form-control,
-.form-select {
-    font-family: var(--madad-font-body);
-}
-
-body {
-    font-size: 1.0625rem;
-    line-height: 1.75;
-}
-
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6,
-.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
-.btn,
-.navbar .nav-link,
-.navbar .dropdown-item,
-.breadcrumb {
-    font-family: var(--madad-font-heading);
-    letter-spacing: 0;
-}
-
-h1, h2, h3,
-.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
-    font-weight: 700;
-    line-height: 1.3;
-}
 
 /* Numbers: same fonts, lining figures with equal width so amounts,
    progress percentages and animated counters line up and don't jitter. */
@@ -105,3 +67,118 @@ table th {
     left: auto;
     right: 0;
 }
+
+/* ==========================================================================
+   Design tweaks
+   ========================================================================== */
+
+/* Amount picker: wraps on small screens instead of overflowing */
+.amount-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.amount-options .btn {
+    min-width: 64px;
+    font-weight: 600;
+}
+
+.amount-options .btn-check:checked + .btn {
+    background: var(--bs-secondary);
+    border-color: var(--bs-secondary);
+    color: #fff;
+}
+
+/* Campaign cards: soft lift on hover */
+.donation-item,
+.service-item,
+.event-item {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.donation-item:hover,
+.service-item:hover,
+.event-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .08);
+}
+
+.donation-item .h3 {
+    line-height: 1.35;
+}
+
+/* Campaign page */
+.campaign-thumbs img {
+    opacity: .6;
+    transition: opacity .2s;
+    cursor: pointer;
+}
+
+.campaign-thumbs img.active,
+.campaign-thumbs img:hover {
+    opacity: 1;
+    outline: 3px solid var(--bs-primary);
+    outline-offset: -3px;
+}
+
+.campaign-progress {
+    height: 14px;
+    border-radius: 0;
+    background: #fff;
+}
+
+.campaign-content {
+    line-height: 1.9;
+}
+
+@media (min-width: 992px) {
+    .campaign-sidebar {
+        position: sticky;
+        top: 110px;
+    }
+}
+
+/* Campaigns filter */
+.campaign-filter .btn {
+    border-radius: 50rem;
+}
+
+/* Contact cards */
+.contact-card {
+    border-bottom: 3px solid var(--bs-primary);
+}
+
+.contact-card a {
+    word-break: break-word;
+}
+
+/* Pagination in brand colours */
+.pagination .page-link {
+    color: var(--bs-dark);
+    border-radius: 0 !important;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: var(--bs-dark);
+}
+
+[dir="rtl"] .pagination {
+    padding-right: 0;
+}
+
+/* Form validation feedback stays aligned with the text direction */
+[dir="rtl"] .form-floating > label {
+    right: 0;
+    left: auto;
+}
+
+[dir="rtl"] .form-select {
+    background-position: left .75rem center;
+    padding-right: .75rem;
+    padding-left: 2.25rem;
+}
+
