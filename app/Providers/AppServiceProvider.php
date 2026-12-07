@@ -33,10 +33,10 @@ class AppServiceProvider extends ServiceProvider
                 try {
                     $shared = [
                         'settings' => Setting::pluck('value', 'key')->toArray(),
-                        'images' => Image::where('type', 'gallery')->latest()->take(6)->get()->toArray(),
+                        'images' => Image::where('type', 'gallery')->latest()->take(6)->get(),
                     ];
                 } catch (\Throwable $e) {
-                    $shared = ['settings' => [], 'images' => []];
+                    $shared = ['settings' => [], 'images' => collect()];
                 }
             }
             $view->with($shared);

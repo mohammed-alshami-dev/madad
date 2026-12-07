@@ -4,12 +4,30 @@ namespace App\Traits;
 
 trait Trans
 {
-    public function getTitleTransAttribute()
+    /**
+     * Value of a translatable (JSON) attribute for the current locale,
+     * falling back to the other language when it is missing.
+     */
+    public function tr(string $field): string
     {
-        return $this->title[app()->getLocale()] ?? '';
+        $value = $this->{$field};
+
+        if (! is_array($value)) {
+            return (string) $value;
+        }
+
+        $locale = app()->getLocale();
+
+        return (string) ($value[$locale] ?? $value['en'] ?? $value['ar'] ?? reset($value) ?: '');
     }
-    public function getContentTransAttribute()
+
+    public function getTitleTransAttribute(): string
     {
-        return $this->content[app()->getLocale()] ?? '';
+        return $this->tr('title');
+    }
+
+    public function getContentTransAttribute(): string
+    {
+        return $this->tr('content');
     }
 }

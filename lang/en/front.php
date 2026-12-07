@@ -1,0 +1,111 @@
+<?php
+
+return [
+    // Brand
+    'slogan' => 'Madad.. support that never ends',
+    'site_description' => 'Madad is a donation platform dedicated to supporting the people of Gaza through clear, costed campaigns for food, water, shelter, education and health.',
+
+    // Navigation
+    'nav_menu' => 'Menu',
+    'nav_home' => 'Home',
+    'nav_about' => 'About',
+    'nav_services' => 'What We Do',
+    'nav_campaigns' => 'Campaigns',
+    'nav_events' => 'Events',
+    'nav_contact' => 'Contact',
+    'nav_dashboard' => 'Dashboard',
+    'nav_login' => 'Log in',
+    'nav_logout' => 'Log out',
+
+    // Top bar
+    'call_us_label' => 'Call Us',
+    'mail_us_label' => 'Mail Us',
+    'address_label' => 'Address',
+    'address' => 'Gaza Strip, Palestine',
+
+    // Common buttons
+    'donate_now' => 'Donate Now',
+    'join_us' => 'Join Us',
+    'read_more' => 'Read More',
+    'view_all_campaigns' => 'View All Campaigns',
+
+    // Strip under the slider
+    'strip_text' => 'Every donation through Madad goes to a specific campaign, so you can see where it went and how close it is to the goal.',
+
+    // About
+    'about_label' => 'About Us',
+    'about_title' => 'Madad: a hand extended to the people of Gaza',
+    'about_description' => 'Madad is a donation platform dedicated to the people of the Gaza Strip. We gather your donations into campaigns with clear goals for food, water, shelter, education and health, and show what each campaign needs and what has been raised, so you know where every dollar goes.',
+    'mission_title' => 'Our Mission',
+    'mission_content' => 'To get help to the people of Gaza quickly, with dignity and full transparency.',
+    'mission_point_1' => 'Every campaign has a clear, costed goal.',
+    'mission_point_2' => 'Follow the progress of every campaign.',
+    'mission_point_3' => 'Give in your name or anonymously.',
+    'about_cta' => 'Your gift today could be a child\'s meal, clean drinking water, or a roof that keeps a family dry.',
+
+    // Services
+    'service_title' => 'What We Do for Gaza',
+    'service_description' => 'We focus on the basic needs that cannot wait.',
+
+    // Live statistics
+    'stat_campaigns' => 'Active Campaigns',
+    'stat_raised' => 'Dollars Raised',
+    'stat_donations' => 'Completed Donations',
+    'stat_donors' => 'Donors',
+
+    // Why Madad
+    'feature_label' => 'Why Madad?',
+    'feature_title' => 'Give knowing exactly where your money goes',
+    'feature_description' => 'We build every campaign around a real need, and set its goal from costs published by humanitarian organisations working in Gaza.',
+    'feature_point_1' => 'Goals based on published humanitarian costs.',
+    'feature_point_2' => 'Secure card payments through Stripe.',
+    'feature_point_3' => 'Every donation is linked to a specific campaign.',
+
+    // Campaigns
+    'donation_label' => 'Campaigns',
+    'donation_title' => 'Madad Campaigns for Gaza',
+    'raised' => 'Raised',
+    'goal' => 'Goal',
+    'no_campaigns' => 'There are no active campaigns right now. Please check back soon.',
+
+    // Banner
+    'banner_title' => 'Winter in Gaza does not wait',
+    'banner_description' => 'With every winter storm, thousands of tents flood. Support the winter campaign and help a family get through the cold and the rain.',
+
+    // Events
+    'event_label' => 'Events',
+    'event_title' => 'Be Part of the Support',
+
+    // Quick donate
+    'donate_title' => 'Give to Gaza in under a minute',
+    'donate_description' => 'Choose a campaign and an amount, and you will be taken to a secure payment page. Your donation is added to the campaign as soon as the payment is confirmed.',
+    'choose_campaign' => 'Choose a campaign',
+    'your_name' => 'Your Name',
+    'your_email' => 'Your Email',
+    'custom_amount' => 'Custom Amount',
+    'anonymous_donation' => 'Donate anonymously',
+
+    // Team / testimonials
+    'team_label' => 'Our Team',
+    'team_title' => 'The People Behind Madad',
+    'testimonial_title' => 'What People Say About Madad',
+    'testimonial_description' => 'Words from donors and families who have been part of our campaigns.',
+
+    // Newsletter
+    'subscribe_title' => 'Stay Updated on Madad Campaigns',
+    'subscribe_placeholder' => 'Enter your email',
+    'subscribe_note' => 'Only campaign updates. No spam.',
+    'subscribe_success' => 'Thank you! You are now subscribed to Madad updates.',
+    'subscribe_exists' => 'This email is already subscribed.',
+
+    // Footer
+    'footer_contact' => 'Get in Touch',
+    'footer_links' => 'Quick Links',
+    'footer_campaigns' => 'Our Campaigns',
+    'footer_gallery' => 'From Gaza',
+    'rights' => 'All Rights Reserved.',
+    'credits_intro' => 'The photos on this site are freely licensed images from Wikimedia Commons, many taken in Gaza by Palestinian photographers. We thank them and credit each photo below.',
+    'credits_author' => 'Photo',
+    'credits_modified' => 'resized/cropped',
+    'photo_credits' => 'Photo credits',
+];

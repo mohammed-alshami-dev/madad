@@ -18,5 +18,7 @@ class DatabaseSeeder extends Seeder
         $admin->password = Hash::make(env('ADMIN_PASSWORD', 'password'));
         $admin->email_verified_at = now();
         $admin->forceFill(['type' => 'admin'])->save();
+
+        $this->call(ContentSeeder::class);
     }
 }

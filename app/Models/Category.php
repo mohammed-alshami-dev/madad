@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Trans;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
 {
-    //
+    use Trans;
+
     protected $guarded = [];
 
     public function campaigns()
@@ -21,8 +23,4 @@ class Category extends Model
         ];
     }
 
-    public function getTitleTransAttribute()
-    {
-        return $this->title[app()->getLocale()];
-    }
 }

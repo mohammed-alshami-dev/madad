@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Admin uploads stay on the server; only bundled site photos are versioned
+/public/uploads/*/*
+!/public/uploads/*/madad-*
+!/public/uploads/default/*
