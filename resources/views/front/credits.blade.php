@@ -1,7 +1,7 @@
 @extends('front.app')
 @section('title', __('front.photo_credits'))
 @section('content')
-    <div class="container-fluid page-header py-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container-fluid page-header py-5">
         <div class="container text-center py-4">
             <h1 class="display-3 animated slideInDown">{{ __('front.photo_credits') }}</h1>
             <nav aria-label="breadcrumb animated slideInDown">

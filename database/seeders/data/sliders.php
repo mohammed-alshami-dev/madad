@@ -3,7 +3,7 @@
 // Home page hero slides.
 return [
     [
-        'image' => 'uploads/sliders/madad-slide-1.jpg',
+        'image' => 'uploads/sliders/madad-slide-1.webp',
         'title' => ['ar' => 'مدد.. العون الذي لا ينقطع', 'en' => 'Madad.. support that never ends'],
         'content' => [
             'ar' => 'تبرّع لأهل غزة عبر حملات واضحة الهدف: غذاء وماء ومأوى وتعليم وصحة.',
@@ -15,7 +15,7 @@ return [
         'btn2_link' => null,
     ],
     [
-        'image' => 'uploads/sliders/madad-slide-2.jpg',
+        'image' => 'uploads/sliders/madad-slide-2.webp',
         'title' => ['ar' => 'دفء لعائلة هذا الشتاء', 'en' => 'Warmth for a Family This Winter'],
         'content' => [
             'ar' => 'مع كل منخفض جوي تغرق آلاف الخيام في غزة. حقيبة الشتاء تحمي عائلة كاملة من البرد والمطر.',
@@ -27,7 +27,7 @@ return [
         'btn2_link' => 'front.donations',
     ],
     [
-        'image' => 'uploads/sliders/madad-slide-3.jpg',
+        'image' => 'uploads/sliders/madad-slide-3.webp',
         'title' => ['ar' => 'الماء حياة', 'en' => 'Water Is Life'],
         'content' => [
             'ar' => 'معظم العائلات في غزة لا تحصل على الحد الأدنى من مياه الشرب. ساهم في إيصال مياه نظيفة لعائلة نازحة.',

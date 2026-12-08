@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
@@ -44,7 +45,7 @@ class TestimonialController extends Controller
             'image' => 'required|image|max:4096',
         ]);
 
-        $path = $request->file('image')->store('uploads/testimonials', 'custom');
+        $path = ImageStore::store($request->file('image'), 'uploads/testimonials');
 
         $testimonial = Testimonial::create([
             'title' => [
@@ -95,7 +96,7 @@ class TestimonialController extends Controller
         ]);
         if ($request->hasFile('image')) {
             delete_upload($testimonial->image);
-            $path = $request->file('image')->store('uploads/testimonials', 'custom');
+            $path = ImageStore::store($request->file('image'), 'uploads/testimonials');
             $testimonial->update([
                 'image' => $path ?? $testimonial->image,
             ]);
@@ -103,7 +104,7 @@ class TestimonialController extends Controller
 
         //    if ($request->hasFile('image')) {
         //         delete_upload($statistic->image);
-        //         $path = $request->file('image')->store('uploads/statistics', 'custom');
+        //         $path = ImageStore::store($request->file('image'), 'uploads/statistics');
         //         $statistic->update(['path' => $path]);
         //     }
 

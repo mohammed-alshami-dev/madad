@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Campaign;
 use App\Models\Category;
@@ -30,7 +31,7 @@ class CampaignController extends Controller
         $request->validate($this->rules(imageRequired: true));
 
         $campaign = Campaign::create($this->attributes($request));
-        $campaign->image()->create(['path' => $request->file('image')->store('uploads/campaigns', 'custom')]);
+        $campaign->image()->create(['path' => ImageStore::store($request->file('image'), 'uploads/campaigns')]);
         $this->addGallery($request, $campaign);
 
         flash()->success(__('admin.added'));
@@ -56,7 +57,7 @@ class CampaignController extends Controller
                 delete_upload($campaign->image->path);
             }
             $campaign->image()->updateOrCreate([], [
-                'path' => $request->file('image')->store('uploads/campaigns', 'custom'),
+                'path' => ImageStore::store($request->file('image'), 'uploads/campaigns'),
             ]);
         }
 
@@ -139,7 +140,7 @@ class CampaignController extends Controller
     {
         foreach ($request->file('gallery', []) as $img) {
             $campaign->gallery()->create([
-                'path' => $img->store('uploads/campaigns', 'custom'),
+                'path' => ImageStore::store($img, 'uploads/campaigns'),
                 'type' => 'gallery',
             ]);
         }

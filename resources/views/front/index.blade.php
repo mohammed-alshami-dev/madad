@@ -16,7 +16,7 @@
                 @endphp
                 <div class="hero-slide" role="group" aria-roledescription="slide"
                     aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
-                    <img class="hero-bg" src="{{ asset($slider?->image?->path ?? 'uploads/default/slider.png') }}" alt=""
+                    <img class="hero-bg" src="{{ asset($slider?->image?->path ?? 'uploads/default/slider.webp') }}" alt=""
                         @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                     <div class="container hero-content">
                         <div class="hero-text">
@@ -54,7 +54,7 @@
 
 
     <!-- Slogan Strip Start -->
-    <div class="container-fluid bg-primary mb-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container-fluid bg-primary mb-5">
         <div class="container">
             <div class="row g-0 align-items-center">
                 <div class="col-lg-9">
@@ -84,13 +84,12 @@
     <!-- Donation Start -->
     <div class="container-fluid py-5" id="campaigns">
         <div class="container">
-            <div class="text-center mx-auto wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                <p class="section-title bg-white text-center text-primary px-3">{{ __('front.donation_label') }}</p>
+            <div class="text-center mx-auto" style="max-width: 600px;">
                 <h1 class="display-6 mb-4">{{ setting('donation_title') }}</h1>
             </div>
             <div class="row g-4">
                 @forelse ($campaigns as $campaign)
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.{{ $loop->iteration }}s">
+                    <div class="col-md-6 col-lg-4">
                         @include('front.partials.campaign-card', ['campaign' => $campaign])
                     </div>
                 @empty

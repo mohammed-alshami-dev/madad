@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Team;
 use Illuminate\Http\Request;
@@ -51,7 +52,7 @@ youTube
 
         ]);
 
-        $path = $request->file('image')->store('uploads/teams', 'custom');
+        $path = ImageStore::store($request->file('image'), 'uploads/teams');
 
         $team = Team::create([
             'title' => [
@@ -115,7 +116,7 @@ youTube
         ]);
         if ($request->hasFile('image')) {
             delete_upload($team->image);
-            $path = $request->file('image')->store('uploads/teams', 'custom');
+            $path = ImageStore::store($request->file('image'), 'uploads/teams');
             $team->update([
                 'image' => $path ?? $team->image,
             ]);
@@ -123,7 +124,7 @@ youTube
 
         //    if ($request->hasFile('image')) {
         //         delete_upload($statistic->image);
-        //         $path = $request->file('image')->store('uploads/statistics', 'custom');
+        //         $path = ImageStore::store($request->file('image'), 'uploads/statistics');
         //         $statistic->update(['path' => $path]);
         //     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\Request;
@@ -44,7 +45,7 @@ class EventController extends Controller
             'location' => 'string|min:3|max:255',
         ]);
 
-        $path = $request->file('image')->store('uploads/events', 'custom');
+        $path = ImageStore::store($request->file('image'), 'uploads/events');
 
         $event = Event::create([
             'title' => [
@@ -104,7 +105,7 @@ class EventController extends Controller
         ]);
         if ($request->hasFile('image')) {
             delete_upload($event->image);
-            $path = $request->file('image')->store('uploads/events', 'custom');
+            $path = ImageStore::store($request->file('image'), 'uploads/events');
             $event->update([
                 'image' => $path ?? $event->image,
             ]);
@@ -112,7 +113,7 @@ class EventController extends Controller
 
         //    if ($request->hasFile('image')) {
         //         delete_upload($statistic->image);
-        //         $path = $request->file('image')->store('uploads/statistics', 'custom');
+        //         $path = ImageStore::store($request->file('image'), 'uploads/statistics');
         //         $statistic->update(['path' => $path]);
         //     }
 

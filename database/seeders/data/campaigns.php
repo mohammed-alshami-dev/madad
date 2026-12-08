@@ -7,8 +7,8 @@ return [
         'goal' => 24000,
         'unit_cost' => 240,
         'unit_label' => ['ar' => 'شهر غذاء لعائلة', 'en' => 'month of food for a family'],
-        'image' => 'uploads/campaigns/madad-food.jpg',
-        'gallery' => ['uploads/campaigns/madad-food-2.jpg'],
+        'image' => 'uploads/campaigns/madad-food.webp',
+        'gallery' => ['uploads/campaigns/madad-food-2.webp'],
         // Basis: WFP cut its monthly cash assistance for families in Gaza to 750 shekels (~$240), Oct 2026.
         'title' => [
             'ar' => 'سلة غذاء لعائلة لمدة شهر',
@@ -24,7 +24,7 @@ return [
         'goal' => 20000,
         'unit_cost' => 2,
         'unit_label' => ['ar' => 'وجبة ساخنة', 'en' => 'hot meal'],
-        'image' => 'uploads/campaigns/madad-kitchen.jpg',
+        'image' => 'uploads/campaigns/madad-kitchen.webp',
         // Basis: World Central Kitchen, "$20 provides 10 hot meals in Gaza" (May 2026) => ~$2 per meal.
         'title' => [
             'ar' => 'وجبات ساخنة من التكيّات',
@@ -40,7 +40,7 @@ return [
         'goal' => 10000,
         'unit_cost' => 31,
         'unit_label' => ['ar' => 'شهر مياه نظيفة لعائلة', 'en' => 'month of clean water for a family'],
-        'image' => 'uploads/campaigns/madad-water.jpg',
+        'image' => 'uploads/campaigns/madad-water.webp',
         // Basis: trucked water ~$11.4 per 1,000 litres (North Gaza, June 2026); 15 L/person/day humanitarian minimum (UNICEF).
         'title' => [
             'ar' => 'مياه نظيفة للعائلات النازحة',
@@ -56,8 +56,8 @@ return [
         'goal' => 18000,
         'unit_cost' => 716,
         'unit_label' => ['ar' => 'حقيبة شتاء لعائلة', 'en' => 'winter kit for a family'],
-        'image' => 'uploads/campaigns/madad-winter.jpg',
-        'gallery' => ['uploads/campaigns/madad-winter-2.jpg'],
+        'image' => 'uploads/campaigns/madad-winter.webp',
+        'gallery' => ['uploads/campaigns/madad-winter-2.webp'],
         // Basis: Shelter Cluster / NRC winter package for a family of six = $716 when procured internationally (Nov 2026).
         'title' => [
             'ar' => 'حقيبة الشتاء: دفء لعائلة',
@@ -73,7 +73,7 @@ return [
         'goal' => 14000,
         'unit_cost' => 280,
         'unit_label' => ['ar' => 'سنة تعلّم لطفل', 'en' => 'school year for a child'],
-        'image' => 'uploads/campaigns/madad-education.jpg',
+        'image' => 'uploads/campaigns/madad-education.webp',
         // Basis: UNICEF, ~$280 per child per year in a learning centre incl. mental health support (Jan 2026).
         'title' => [
             'ar' => 'عام دراسي لطفل في غزة',
@@ -89,7 +89,7 @@ return [
         'goal' => 10500,
         'unit_cost' => 21,
         'unit_label' => ['ar' => 'شهر علاج لطفل', 'en' => 'month of treatment for a child'],
-        'image' => 'uploads/campaigns/madad-children.jpg',
+        'image' => 'uploads/campaigns/madad-children.webp',
         // Basis: UNICEF, one month of RUTF treatment for a child = EUR 18 (~$21) (Feb 2026).
         'title' => [
             'ar' => 'علاج سوء التغذية عند الأطفال',

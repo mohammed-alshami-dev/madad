@@ -52,7 +52,7 @@ class ContentSeeder extends Seeder
         }
 
         // Keep an image the admin already uploaded.
-        Setting::firstOrCreate(['key' => 'about_image'], ['value' => 'uploads/settings/madad-about.jpg']);
+        Setting::firstOrCreate(['key' => 'about_image'], ['value' => 'uploads/settings/madad-about.webp']);
 
         foreach ($this->data('sliders') as $data) {
             $image = $data['image'];

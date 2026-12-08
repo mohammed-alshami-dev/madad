@@ -3,14 +3,14 @@
     <div class="container-fluid py-5">
         <div class="container">
             <div class="row g-5">
-                <div class="col-md-12 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="col-md-12 col-lg-4 col-xl-3">
                     <div class="testimonial-title">
                         <h1 class="display-6 mb-4">{{ setting('testimonial_title') }}</h1>
                         <p class="fs-5 mb-0">{{ setting('testimonial_description') }}</p>
                     </div>
                 </div>
                 <div class="col-md-12 col-lg-8 col-xl-9">
-                    <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.3s">
+                    <div class="owl-carousel testimonial-carousel">
                         @foreach ($testimonials as $testimonial)
                             <div class="testimonial-item">
                                 <div class="row g-5 align-items-center">

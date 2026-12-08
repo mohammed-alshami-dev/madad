@@ -40,9 +40,3 @@
     object-fit: cover;
 }
 
-/* Section label lines: anchor to the start side in RTL */
-[dir="rtl"] .section-title.text-start::before,
-[dir="rtl"] .section-title.text-start::after {
-    left: auto;
-    right: 0;
-}

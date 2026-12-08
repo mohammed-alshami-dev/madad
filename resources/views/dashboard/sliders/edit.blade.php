@@ -32,7 +32,7 @@
                                 :value="old('image', $slider->image)" />
                             @if ($slider && $slider->image)
                                 <img class="rounded mt-1 border border-gray-300 p-0.5" width="100px"
-                                    src="{{ asset($slider->image?->path ?? 'uploads/default/slider.png') }}"alt="">
+                                    src="{{ asset($slider->image?->path ?? 'uploads/default/slider.webp') }}"alt="">
                             @endif
                             <x-input-error :messages="$errors->get('image')" class="mt-2" />
                         </div>

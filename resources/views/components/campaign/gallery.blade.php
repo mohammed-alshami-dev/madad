@@ -2,7 +2,7 @@
 {{-- Main photo, category tag and thumbnails. Thumbnail clicks: public/js/campaign-gallery.js --}}
 @php $photos = collect([$campaign->image])->filter()->merge($campaign->gallery); @endphp
 <figure class="campaign-photo">
-    <img class="campaign-img" id="campaign-main-img" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.png') }}"
+    <img class="campaign-img" id="campaign-main-img" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.webp') }}"
         alt="{{ $campaign->title_trans }}" fetchpriority="high">
     @if ($campaign->category->exists)
         <figcaption class="campaign-card-tag">{{ $campaign->category->title_trans }}</figcaption>

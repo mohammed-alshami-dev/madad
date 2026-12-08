@@ -6,7 +6,6 @@ body {
 
 [data-toggle="counter-up"],
 .progress,
-.donation-item span,
 .counter,
 table td,
 table th {
@@ -23,14 +22,8 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   Global polish: readable section labels, consistent rounded buttons
+   Global polish: rounded buttons, no shouting labels
    ========================================================================== */
-/* Yellow text on white fails contrast; keep the yellow lines, darken the text */
-.section-title.text-primary {
-    color: #8a5a00 !important;
-    font-weight: 700;
-}
-
 .btn:not(.btn-square):not(.btn-sm-square):not(.btn-lg-square):not(.btn-link) {
     border-radius: 999px;
 }
@@ -58,7 +51,6 @@ button:focus-visible,
 }
 
 /* Labels are written as sentences, not shouted */
-.section-title,
 .btn,
 .footer h4 {
     text-transform: none;

@@ -2,7 +2,7 @@
 @php $url = route('front.donate', $campaign->id); @endphp
 <article class="campaign-card h-100">
     <a href="{{ $url }}" class="campaign-card-media" tabindex="-1" aria-hidden="true">
-        <img class="campaign-img" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.png') }}" alt=""
+        <img class="campaign-img" src="{{ asset($campaign->image?->path ?? 'uploads/default/slider.webp') }}" alt=""
             loading="lazy">
         @if ($campaign->category->exists)
             <span class="campaign-card-tag">{{ $campaign->category->title_trans }}</span>

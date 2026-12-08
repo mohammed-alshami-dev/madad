@@ -3,13 +3,13 @@
     <div class="container-fluid donate py-5" id="quick-donate">
         <div class="container">
             <div class="row g-0">
-                <div class="col-lg-7 donate-text bg-light py-5 wow fadeIn" data-wow-delay="0.1s">
-                    <div class="d-flex flex-column justify-content-center h-100 p-5 wow fadeIn" data-wow-delay="0.3s">
+                <div class="col-lg-7 donate-text bg-light py-5">
+                    <div class="d-flex flex-column justify-content-center h-100 p-5">
                         <h1 class="display-6 mb-4">{{ setting('donate_title') }}</h1>
                         <p class="fs-5 mb-0">{{ setting('donate_description') }}</p>
                     </div>
                 </div>
-                <div class="col-lg-5 donate-form bg-primary py-5 text-center wow fadeIn" data-wow-delay="0.5s">
+                <div class="col-lg-5 donate-form bg-primary py-5 text-center">
                     <div class="h-100 p-5">
                         <form action="{{ route('front.donate_process') }}" method="POST">
                             @csrf

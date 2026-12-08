@@ -33,7 +33,6 @@ return [
     'strip_text' => 'Every donation through Madad goes to a specific campaign, so you can see where it went and how close it is to the goal.',
 
     // About
-    'about_label' => 'About Us',
     'about_title' => 'Madad: a hand extended to the people of Gaza',
     'about_description' => 'Madad is a donation platform dedicated to the people of the Gaza Strip. We gather your donations into campaigns with clear goals for food, water, shelter, education and health, and show what each campaign needs and what has been raised, so you know where every dollar goes.',
     'mission_title' => 'Our Mission',
@@ -62,7 +61,6 @@ return [
     'feature_point_3' => 'Every donation is linked to a specific campaign.',
 
     // Campaigns
-    'donation_label' => 'Campaigns',
     'donation_title' => 'Madad Campaigns for Gaza',
     'raised' => 'Raised',
     'goal' => 'Goal',
@@ -73,7 +71,6 @@ return [
     'banner_description' => 'With every winter storm, thousands of tents flood. Support the winter campaign and help a family get through the cold and the rain.',
 
     // Events
-    'event_label' => 'Events',
     'event_title' => 'Be Part of the Support',
 
     // Quick donate
@@ -127,7 +124,6 @@ return [
     'share_campaign' => 'Share the campaign',
 
     // Contact
-    'contact_label' => 'Contact',
     'contact_title' => 'Have a question or a suggestion? Write to us',
     'contact_description' => 'We are happy to hear from you about campaigns, donations or volunteering, and we will reply as soon as we can.',
     'subject' => 'Subject',
