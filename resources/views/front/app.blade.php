@@ -12,11 +12,8 @@
     <!-- Favicon -->
     <link href="{{ asset('favicon.ico') }}" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Open+Sans&display=swap"
-        rel="stylesheet">
+    <!-- Fonts are self-hosted: see public/css/madad/tokens.css -->
+    <link rel="preload" href="{{ asset('fonts/fraunces-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet">
@@ -31,7 +28,9 @@
 
     <!-- Template Stylesheet -->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/madad.css') }}" rel="stylesheet">
+    @foreach (config('madad_assets.css') as $file)
+        <link href="{{ asset('css/madad/' . $file . '.css') }}?v={{ filemtime(public_path('css/madad/' . $file . '.css')) }}" rel="stylesheet">
+    @endforeach
     @yield('css')
 
     @if (app()->getLocale() == 'ar')
@@ -84,170 +83,14 @@
         $socialNames = ['fab fa-facebook-f' => 'Facebook', 'fab fa-x-twitter' => 'X', 'fab fa-instagram' => 'Instagram', 'fab fa-youtube' => 'YouTube'];
     @endphp
 
-    <!-- Header Start -->
-    <a class="skip-link" href="#main">{{ __('front.skip_to_content') }}</a>
-    <header class="site-header sticky-top">
-        <div class="header-top d-none d-lg-block">
-            <div class="container d-flex align-items-center justify-content-between">
-                <ul class="header-contact list-unstyled d-flex align-items-center m-0">
-                    @if ($address)
-                        <li><i class="fa fa-location-dot" aria-hidden="true"></i>{{ $address }}</li>
-                    @endif
-                    @if ($phone)
-                        <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><bdi>{{ $phone }}</bdi></a></li>
-                    @endif
-                    @if ($email)
-                        <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:{{ $email }}">{{ $email }}</a></li>
-                    @endif
-                </ul>
-                <div class="d-flex align-items-center header-social">
-                    @foreach ($socialLinks as $icon => $url)
-                        <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $socialNames[$icon] }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
-        <nav class="navbar navbar-expand-xl main-nav" aria-label="{{ __('front.nav_menu') }}">
-            <div class="container">
-                <a href="{{ route('front.index') }}" class="navbar-brand brand">
-                    @if (setting('site_logo'))
-                        <img height="52" src="{{ asset(setting('site_logo')) }}" alt="{{ $siteName }}">
-                    @else
-                        <span class="brand-mark" aria-hidden="true"><i class="fa fa-hand-holding-heart"></i></span>
-                        <span class="brand-text">
-                            <strong>{{ $siteName }}</strong>
-                            <small>{{ __('front.brand_tagline') }}</small>
-                        </span>
-                    @endif
-                </a>
-
-                <div class="d-flex align-items-center gap-2 order-xl-3">
-                    <a class="btn btn-primary btn-donate" href="{{ route('front.donations') }}">
-                        <i class="fa fa-heart" aria-hidden="true"></i><span>{{ __('front.donate_now') }}</span>
-                    </a>
-                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse"
-                        data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
-                        aria-label="{{ __('front.nav_menu') }}">
-                        <i class="fa fa-bars" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <div class="collapse navbar-collapse order-xl-2" id="navbarCollapse">
-                    <div class="navbar-nav mx-xl-auto">
-                        @foreach ([
-                            'front.index' => 'nav_home',
-                            'front.about' => 'nav_about',
-                            'front.services' => 'nav_services',
-                            'front.donations' => 'nav_campaigns',
-                            'front.events' => 'nav_events',
-                            'front.contact' => 'nav_contact',
-                        ] as $routeName => $label)
-                            <a href="{{ route($routeName) }}" @if (request()->routeIs($routeName)) aria-current="page" @endif
-                                class="nav-item nav-link {{ request()->routeIs($routeName) ? 'active' : '' }}">{{ __("front.$label") }}</a>
-                        @endforeach
-                    </div>
-                    <div class="navbar-nav nav-aux">
-                        @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                            @if ($localeCode !== app()->getLocale())
-                                <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                    hreflang="{{ $localeCode }}" lang="{{ $localeCode }}" class="nav-item nav-link"><i
-                                        class="fa fa-globe me-1" aria-hidden="true"></i>{{ $properties['native'] }}</a>
-                            @endif
-                        @endforeach
-
-                        @auth
-                            @if (auth()->user()->type === 'admin')
-                                <a href="{{ route('dashboard') }}" class="nav-item nav-link">{{ __('front.nav_dashboard') }}</a>
-                            @endif
-                            <a href="{{ route('front.account') }}"
-                                class="nav-item nav-link {{ request()->routeIs('front.account') ? 'active' : '' }}"><i
-                                    class="fa fa-circle-user me-1" aria-hidden="true"></i>{{ __('front.nav_account') }}</a>
-                            <form method="POST" action="{{ route('logout') }}" class="d-flex">
-                                @csrf
-                                <button type="submit" class="nav-item nav-link btn btn-link border-0">{{ __('front.nav_logout') }}</button>
-                            </form>
-                        @else
-                            <a href="{{ route('login') }}" class="nav-item nav-link"><i class="fa fa-circle-user me-1"
-                                    aria-hidden="true"></i>{{ __('front.nav_login') }}</a>
-                        @endauth
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <!-- Header End -->
+    @include('front.partials.header')
 
     <main id="main">
 
     @yield('content')
     </main>
 
-    <!-- Footer Start -->
-    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container">
-            <div class="row g-5 py-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">{{ __('front.footer_contact') }}</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>{{ $address }}</p>
-                    @if ($phone)
-                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i><a class="text-reset" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><bdi>{{ $phone }}</bdi></a></p>
-                    @endif
-                    @if ($email)
-                        <p class="mb-2"><i class="fa fa-envelope me-3"></i><a class="text-reset" href="mailto:{{ $email }}">{{ $email }}</a></p>
-                    @endif
-                    @if ($socialLinks)
-                        <div class="d-flex pt-3">
-                            @foreach ($socialLinks as $icon => $url)
-                                <a class="btn btn-square btn-primary me-2" href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $socialNames[$icon] }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">{{ __('front.footer_links') }}</h4>
-                    <a class="btn btn-link" href="{{ route('front.about') }}">{{ __('front.nav_about') }}</a>
-                    <a class="btn btn-link" href="{{ route('front.services') }}">{{ __('front.nav_services') }}</a>
-                    <a class="btn btn-link" href="{{ route('front.donations') }}">{{ __('front.nav_campaigns') }}</a>
-                    <a class="btn btn-link" href="{{ route('front.events') }}">{{ __('front.nav_events') }}</a>
-                    <a class="btn btn-link" href="{{ route('front.contact') }}">{{ __('front.nav_contact') }}</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">{{ __('front.footer_campaigns') }}</h4>
-                    @foreach (\App\Models\Campaign::where('status', 'active')->latest()->take(5)->get(['id', 'title']) as $footerCampaign)
-                        <a class="btn btn-link" href="{{ route('front.donate', $footerCampaign->id) }}">{{ $footerCampaign->title_trans }}</a>
-                    @endforeach
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-light mb-4">{{ __('front.footer_gallery') }}</h4>
-                    <div class="row g-2">
-                        @foreach ($images as $image)
-                            <div class="col-4">
-                                <img class="img-fluid w-100" src="{{ asset($image->path) }}" alt="" loading="lazy"
-                                    style="aspect-ratio: 1; object-fit: cover;">
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="copyright pt-5">
-            <div class="container"><div class="row">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    &copy; <bdi>{{ date('Y') }}</bdi> <a class="fw-semi-bold" href="{{ route('front.index') }}">{{ $siteName }}</a>.
-                    {{ __('front.rights') }}
-                    <a class="ms-2" href="{{ route('front.credits') }}">{{ __('front.photo_credits') }}</a>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
-                    Designed By <a class="fw-semi-bold" href="https://htmlcodex.com">HTML Codex</a>.
-                    Distributed by <a class="fw-semi-bold" href="https://themewagon.com">ThemeWagon</a>
-                </div>
-            </div></div>
-        </div>
-    </div>
-    <!-- Footer End -->
+    @include('front.partials.footer')
 
 
     <!-- Back to Top -->
@@ -264,16 +107,7 @@
 
     <!-- Template Javascript -->
     <script src="{{ asset('js/main.js') }}"></script>
-    <script>
-        // Amount pickers: typing a custom amount clears the preset buttons, and picking a preset clears the custom field.
-        document.querySelectorAll('form').forEach(form => {
-            const custom = form.querySelector('[name=custom_amount]');
-            const fixed = form.querySelectorAll('[name=fixed_amount]');
-            if (!custom || !fixed.length) return;
-            custom.addEventListener('input', () => fixed.forEach(el => { el.checked = custom.value !== '' && el.value === custom.value; }));
-            fixed.forEach(el => el.addEventListener('change', () => { custom.value = ''; }));
-        });
-    </script>
+    <script src="{{ asset('js/amount-picker.js') }}?v={{ filemtime(public_path('js/amount-picker.js')) }}"></script>
     @yield('js')
 </body>
 

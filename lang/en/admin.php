@@ -155,4 +155,7 @@ return [
     'reply' => 'Reply by email',
     'close' => 'Close',
     'delete' => 'Delete',
+    'unit_cost' => 'Unit cost ($)',
+    'unit_label_en' => 'Unit name (English)',
+    'unit_label_ar' => 'Unit name (Arabic)',
 ];

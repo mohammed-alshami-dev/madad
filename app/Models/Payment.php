@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
-    //
     protected $guarded = [];
 
     public function donor()
@@ -17,5 +16,26 @@ class Payment extends Model
     public function campaign()
     {
         return $this->belongsTo(Campaign::class, 'campaign_id')->withDefault();
+    }
+
+    /** Mark as paid. Safe to call twice (Stripe sends both the redirect and the webhook). */
+    public function markCompleted(?string $transaction = null): void
+    {
+        if ($this->status === 'completed') {
+            return;
+        }
+
+        $this->update([
+            'status' => 'completed',
+            'transaction_number' => $transaction ?? $this->transaction_number,
+        ]);
+    }
+
+    /** A payment that never finished (cancelled or expired checkout). */
+    public function cancelIfProcessing(): void
+    {
+        if ($this->status === 'processing') {
+            $this->update(['status' => 'canceled']);
+        }
     }
 }

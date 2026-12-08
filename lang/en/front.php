@@ -202,4 +202,13 @@ return [
     'trust_account_text' => 'Track all your donations from your account',
     'carousel_prev' => 'Previous slide',
     'carousel_next' => 'Next slide',
+
+    // Donation page
+    'impact_title' => 'What your gift covers',
+    'impact_units' => ':count × :unit',
+    'impact_share' => ':percent% of a :unit',
+    'impact_basis' => 'Estimated cost of one :unit: :cost.',
+    'raised_of_goal' => 'raised of :goal goal',
+    'choose_amount' => 'Choose a donation amount',
+    'donate_amount' => 'Donate :amount',
 ];

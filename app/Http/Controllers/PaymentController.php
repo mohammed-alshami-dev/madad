@@ -11,10 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Stripe\Checkout\Session as StripeSession;
 use Stripe\Exception\ApiErrorException;
-use Stripe\Exception\SignatureVerificationException;
 use Stripe\Stripe;
-use Stripe\Webhook;
-use UnexpectedValueException;
 
 class PaymentController extends Controller
 {
@@ -126,7 +123,7 @@ class PaymentController extends Controller
             return redirect()->route('front.index');
         }
 
-        $this->markCompleted($session->metadata->donation_id ?? null, $session->payment_intent ?? $session->id);
+        Payment::find($session->metadata->donation_id ?? null)?->markCompleted($session->payment_intent ?? $session->id);
 
         flash()->success(__('front.payment_success'));
 
@@ -135,59 +132,10 @@ class PaymentController extends Controller
 
     public function donate_cancel(Request $request)
     {
-        Payment::where('id', $request->get('donation'))
-            ->where('status', 'processing')
-            ->update(['status' => 'canceled']);
+        Payment::find($request->get('donation'))?->cancelIfProcessing();
 
         flash()->info(__('front.payment_canceled'));
 
         return redirect()->route('front.donations');
-    }
-
-    public function handleWebhook(Request $request)
-    {
-        $secret = config('services.stripe.webhook_secret');
-
-        if (! $secret) {
-            Log::warning('Stripe webhook received but STRIPE_WEBHOOK_SECRET is not set.');
-
-            return response()->json(['error' => 'Webhook not configured'], 503);
-        }
-
-        try {
-            $event = Webhook::constructEvent(
-                $request->getContent(),
-                $request->header('Stripe-Signature', ''),
-                $secret
-            );
-        } catch (UnexpectedValueException|SignatureVerificationException $e) {
-            return response()->json(['error' => 'Invalid payload'], 400);
-        }
-
-        $session = $event->data->object;
-
-        if ($event->type === 'checkout.session.completed' && ($session->payment_status ?? null) === 'paid') {
-            $this->markCompleted($session->metadata->donation_id ?? null, $session->payment_intent ?? $session->id);
-        }
-
-        if ($event->type === 'checkout.session.expired') {
-            Payment::where('id', $session->metadata->donation_id ?? null)
-                ->where('status', 'processing')
-                ->update(['status' => 'canceled']);
-        }
-
-        return response()->json(['status' => 'success']);
-    }
-
-    private function markCompleted($paymentId, ?string $transaction): void
-    {
-        $payment = Payment::find($paymentId);
-
-        if ($payment && $payment->status !== 'completed') {
-            $payment->update([
-                'status' => 'completed',
-                'transaction_number' => $transaction ?? $payment->transaction_number,
-            ]);
-        }
     }
 }

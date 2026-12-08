@@ -59,6 +59,27 @@
         <x-input-error :messages="$errors->get('content_ar')" class="mt-2" />
     </div>
 </div>
+<!-- Cost of one unit (one hot meal, one kit...): the donation page shows what a gift covers -->
+<div class="grid grid-cols-3 gap-4">
+    <div class="mt-4">
+        <x-input-label for="unit_cost" :value="__('admin.unit_cost')" />
+        <x-text-input id="unit_cost" class="block mt-1 w-full" type="number" step="0.01" min="0.01" name="unit_cost"
+            :value="old('unit_cost', $campaign->unit_cost)" />
+        <x-input-error :messages="$errors->get('unit_cost')" class="mt-2" />
+    </div>
+    <div class="mt-4">
+        <x-input-label for="unit_label_en" :value="__('admin.unit_label_en')" />
+        <x-text-input id="unit_label_en" class="block mt-1 w-full" type="text" name="unit_label_en"
+            :value="old('unit_label_en', $campaign->unit_label['en'] ?? '')" />
+        <x-input-error :messages="$errors->get('unit_label_en')" class="mt-2" />
+    </div>
+    <div class="mt-4">
+        <x-input-label for="unit_label_ar" :value="__('admin.unit_label_ar')" />
+        <x-text-input id="unit_label_ar" class="block mt-1 w-full" type="text" name="unit_label_ar"
+            :value="old('unit_label_ar', $campaign->unit_label['ar'] ?? '')" />
+        <x-input-error :messages="$errors->get('unit_label_ar')" class="mt-2" />
+    </div>
+</div>
 <!--  Goal & Category id , Status -->
 <div class="grid grid-cols-3 gap-4">
     <!--  Goal -->

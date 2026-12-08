@@ -1,0 +1,66 @@
+/* Numbers: same fonts, lining figures with equal width so amounts,
+   progress percentages and animated counters line up and don't jitter. */
+body {
+    font-variant-numeric: lining-nums;
+}
+
+[data-toggle="counter-up"],
+.progress,
+.donation-item span,
+.counter,
+table td,
+table th {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--bs-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Global polish: readable section labels, consistent rounded buttons
+   ========================================================================== */
+/* Yellow text on white fails contrast; keep the yellow lines, darken the text */
+.section-title.text-primary {
+    color: #8a5a00 !important;
+    font-weight: 700;
+}
+
+.btn:not(.btn-square):not(.btn-sm-square):not(.btn-lg-square):not(.btn-link) {
+    border-radius: 999px;
+}
+
+.btn-primary {
+    color: #1f1a0a;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #1f1a0a;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+.back-to-top {
+    border-radius: 50%;
+}
+
+.footer .copyright {
+    padding-bottom: 1.5rem;
+}
+
+/* Labels are written as sentences, not shouted */
+.section-title,
+.btn,
+.footer h4 {
+    text-transform: none;
+    letter-spacing: 0;
+}

@@ -202,4 +202,13 @@ return [
     'trust_account_text' => 'تابع كل تبرعاتك من حسابك',
     'carousel_prev' => 'الشريحة السابقة',
     'carousel_next' => 'الشريحة التالية',
+
+    // Donation page
+    'impact_title' => 'ماذا يغطي تبرعك',
+    'impact_units' => ':count × :unit',
+    'impact_share' => ':percent% من :unit',
+    'impact_basis' => 'التكلفة التقديرية لـ :unit: :cost.',
+    'raised_of_goal' => 'تم جمعه من هدف :goal',
+    'choose_amount' => 'اختر مبلغ التبرع',
+    'donate_amount' => 'تبرّع بمبلغ :amount',
 ];

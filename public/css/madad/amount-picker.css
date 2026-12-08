@@ -1,0 +1,70 @@
+/* Amount picker: shared by the campaign page and quick-donate */
+.amount-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .6rem;
+}
+
+.amount-chip {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1.5px solid #cfdad7;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+}
+
+.amount-chip:hover {
+    border-color: var(--forest);
+}
+
+.btn-check:checked + .amount-chip {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+}
+
+.btn-check:focus-visible + .amount-chip {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+.amount-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: var(--text);
+}
+
+.amount-custom-field {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    width: 9rem;
+    padding: 0 .9rem;
+    background: #fff;
+    border: 1.5px solid #cfdad7;
+    border-radius: 12px;
+}
+
+.amount-custom-field:focus-within {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(26, 104, 91, .2);
+}
+
+.amount-custom-field input {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    outline: none;
+}

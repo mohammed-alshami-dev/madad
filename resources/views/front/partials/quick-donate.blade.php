@@ -26,20 +26,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="amount-options" dir="ltr">
-                                        @foreach ([10, 25, 50, 100, 250] as $amount)
-                                            <input type="radio" class="btn-check" name="fixed_amount" id="quick_amount{{ $amount }}"
-                                                value="{{ $amount }}" autocomplete="off" @checked($loop->iteration === 2)>
-                                            <label class="btn btn-light" for="quick_amount{{ $amount }}">${{ $amount }}</label>
-                                        @endforeach
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="number" min="1" step="1" name="custom_amount" class="form-control"
-                                            id="quick_custom_amount" placeholder="{{ __('front.custom_amount') }}">
-                                        <label for="quick_custom_amount">{{ __('front.custom_amount') }}</label>
-                                    </div>
+                                    <x-amount-picker prefix="quick-amount" />
                                 </div>
                                 @auth
                                     <div class="col-12 text-start">

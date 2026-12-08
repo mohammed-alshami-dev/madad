@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Campaign page: story on one side, one calm donate panel on the other.
+   Wide spacing, no boxes inside boxes, one amber button.
+   ========================================================================== */
+.campaign-page {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.campaign-photo {
+    position: relative;
+    margin: 0 0 1rem;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.campaign-photo .campaign-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.campaign-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .75rem;
+    margin-bottom: 2.5rem;
+}
+
+.campaign-thumbs button {
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.campaign-thumbs img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    opacity: .65;
+    transition: opacity .2s;
+}
+
+.campaign-thumbs img.active,
+.campaign-thumbs button:hover img {
+    opacity: 1;
+}
+
+.campaign-thumbs img.active {
+    outline: 3px solid var(--amber);
+    outline-offset: -3px;
+}
+
+.campaign-story-title {
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    margin: 2.5rem 0 1rem;
+}
+
+.campaign-content {
+    max-width: 66ch;
+    font-size: 1.125rem;
+    line-height: 1.95;
+    color: var(--text);
+}
+
+.campaign-share {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.campaign-share span {
+    margin-inline-end: .5rem;
+}
+
+.campaign-share a {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--forest);
+    transition: background .2s, color .2s;
+}
+
+.campaign-share a:hover {
+    background: var(--forest);
+    color: #fff;
+}
+
+.other-campaigns {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--surface);
+}
+
+.other-campaigns-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 992px) {
+    .donate-panel {
+        position: sticky;
+        top: 110px;
+    }
+}

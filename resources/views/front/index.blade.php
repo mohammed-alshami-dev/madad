@@ -20,7 +20,6 @@
                         @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                     <div class="container hero-content">
                         <div class="hero-text">
-                            <span class="hero-eyebrow"><i class="fa fa-hand-holding-heart" aria-hidden="true"></i>{{ __('front.hero_eyebrow') }}</span>
                             <{{ $heading }} class="hero-title">{{ $title }}</{{ $heading }}>
                             <p class="hero-lead">{{ $text }}</p>
                             <div class="hero-actions">

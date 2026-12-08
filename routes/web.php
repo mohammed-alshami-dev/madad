@@ -13,12 +13,13 @@ use App\Http\Controllers\Dashboard\TestimonialController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 // رابط الـ Webhook "منطقة حرة"
-Route::post('stripe/webhook', [PaymentController::class, 'handleWebhook'])
+Route::post('stripe/webhook', StripeWebhookController::class)
     ->name('stripe.webhook');
 
 Route::prefix(LaravelLocalization::setLocale())->group(function () {
