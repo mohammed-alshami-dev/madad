@@ -119,7 +119,10 @@ return [
     'campaign_reached' => 'وصلت الحملة إلى هدفها، شكراً لكل من ساهم. ما زال بإمكانك التبرع لدعم المزيد من العائلات.',
     'campaign_donations_count' => 'عدد التبرعات',
     'donate_to_campaign' => 'تبرّع لهذه الحملة',
-    'secure_payment_note' => 'ستنتقل إلى صفحة دفع آمنة عبر Stripe.',
+    'secure_payment_note' => 'ستنتقل إلى صفحة دفع آمنة.',
+    'payment_method' => 'طريقة الدفع',
+    'method_card' => 'بطاقة بنكية',
+    'method_paypal' => 'PayPal',
     'other_campaigns' => 'حملات أخرى',
     'share_campaign' => 'شارك الحملة',
 

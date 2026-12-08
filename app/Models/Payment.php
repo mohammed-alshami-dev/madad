@@ -18,6 +18,12 @@ class Payment extends Model
         return $this->belongsTo(Campaign::class, 'campaign_id')->withDefault();
     }
 
+    /** Product line shown on the gateway's checkout page. */
+    public function productName(): string
+    {
+        return config('app.name').' - '.($this->campaign->title['en'] ?? 'Campaign #'.$this->campaign_id);
+    }
+
     /** Mark as paid. Safe to call twice (Stripe sends both the redirect and the webhook). */
     public function markCompleted(?string $transaction = null): void
     {

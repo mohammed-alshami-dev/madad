@@ -3,9 +3,8 @@
 <form class="donate-form-panel" action="{{ route('front.donate_process') }}" method="POST" id="donate-form">
     @csrf
     <input type="hidden" name="campaign_id" value="{{ $campaign->id }}">
-    <input type="hidden" name="payment_gateway" value="stripe">
-
     <x-amount-picker prefix="campaign-amount" />
+    <x-payment-method prefix="campaign-method" />
 
     @auth
         <label class="donate-anon">

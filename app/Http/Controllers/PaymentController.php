@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Campaign;
 use App\Models\Payment;
+use App\Services\Payments\PayPalGateway;
+use App\Services\Payments\PaymentException;
+use App\Services\Payments\PaymentGateway;
+use App\Services\Payments\StripeGateway;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Stripe\Checkout\Session as StripeSession;
 use Stripe\Exception\ApiErrorException;
-use Stripe\Stripe;
 
 class PaymentController extends Controller
 {
@@ -37,7 +39,7 @@ class PaymentController extends Controller
             'campaign_id' => ['required', Rule::exists('campaigns', 'id')->where('status', 'active')],
             'fixed_amount' => 'nullable|numeric|min:1|max:100000',
             'custom_amount' => 'nullable|numeric|min:1|max:100000',
-            'payment_gateway' => 'required|in:stripe',
+            'payment_gateway' => 'required|in:stripe,paypal',
             'anonymous' => 'nullable|boolean',
         ]);
 
@@ -53,81 +55,80 @@ class PaymentController extends Controller
             'amount' => round((float) $amount, 2),
             'payment_gateway' => $data['payment_gateway'],
             'status' => 'processing',
-            'transaction_number' => 'TEMP-' . Str::upper(Str::random(10)),
+            'transaction_number' => 'TEMP-'.Str::upper(Str::random(10)),
         ]);
 
-        return $this->payWithStripe($payment);
+        return $this->checkout($payment, $this->gateway($data['payment_gateway']));
     }
 
-    private function payWithStripe(Payment $payment)
+    private function gateway(string $name): PaymentGateway
     {
-        if (! config('services.stripe.secret')) {
-            $payment->update(['status' => 'canceled']);
-            flash()->error(__('front.payment_not_configured'));
+        return $name === 'paypal' ? app(PayPalGateway::class) : app(StripeGateway::class);
+    }
 
-            return back();
+    private function checkout(Payment $payment, PaymentGateway $gateway)
+    {
+        if (! $gateway->configured()) {
+            return $this->fail($payment, 'payment_not_configured');
         }
-
-        Stripe::setApiKey(config('services.stripe.secret'));
 
         try {
-            $session = StripeSession::create([
-                'payment_method_types' => ['card'],
-                'line_items' => [[
-                    'price_data' => [
-                        'currency' => config('services.stripe.currency', 'usd'),
-                        'product_data' => [
-                            'name' => config('app.name') . ' - ' . ($payment->campaign->title['en'] ?? 'Campaign #' . $payment->campaign_id),
-                        ],
-                        'unit_amount' => (int) round($payment->amount * 100),
-                    ],
-                    'quantity' => 1,
-                ]],
-                'mode' => 'payment',
-                'customer_email' => Auth::user()?->email,
-                'metadata' => [
-                    'donation_id' => $payment->id,
-                ],
-                'success_url' => route('front.donate_success') . '?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => route('front.donate_cancel') . '?donation=' . $payment->id,
-            ]);
-        } catch (ApiErrorException $e) {
-            Log::error('Stripe checkout failed', ['payment' => $payment->id, 'error' => $e->getMessage()]);
-            $payment->update(['status' => 'canceled']);
-            flash()->error(__('front.payment_failed'));
+            return redirect()->away($gateway->checkoutUrl($payment));
+        } catch (PaymentException $e) {
+            Log::error('Checkout failed', ['payment' => $payment->id, 'gateway' => $payment->payment_gateway, 'error' => $e->getMessage()]);
 
-            return back();
+            return $this->fail($payment, 'payment_failed');
         }
-
-        $payment->update(['transaction_number' => $session->id]);
-
-        return redirect()->away($session->url);
     }
 
-    public function donate_success(Request $request)
+    private function fail(Payment $payment, string $messageKey)
+    {
+        $payment->update(['status' => 'canceled']);
+        flash()->error(__("front.$messageKey"));
+
+        return back();
+    }
+
+    public function donate_success(Request $request, StripeGateway $stripe)
     {
         $sessionId = $request->get('session_id');
         abort_unless($sessionId, 404);
 
-        Stripe::setApiKey(config('services.stripe.secret'));
-
         try {
-            $session = StripeSession::retrieve($sessionId);
+            $session = $stripe->paidSession($sessionId);
         } catch (ApiErrorException $e) {
             abort(404);
         }
 
-        if ($session->payment_status !== 'paid') {
-            flash()->warning(__('front.payment_not_completed'));
-
-            return redirect()->route('front.index');
+        if (! $session) {
+            return $this->notCompleted();
         }
 
         Payment::find($session->metadata->donation_id ?? null)?->markCompleted($session->payment_intent ?? $session->id);
 
-        flash()->success(__('front.payment_success'));
+        return $this->thankYou();
+    }
 
-        return redirect()->route(Auth::check() ? 'front.account' : 'front.index');
+    /** PayPal sends the donor back here after approving; we capture the money now. */
+    public function paypal_return(Request $request, PayPalGateway $paypal)
+    {
+        $payment = Payment::where('payment_gateway', 'paypal')->where('status', 'processing')->find($request->get('donation'));
+        abort_unless($payment, 404);
+
+        try {
+            $capture = $paypal->capture($payment->transaction_number);
+        } catch (PaymentException $e) {
+            Log::error('PayPal capture failed', ['payment' => $payment->id, 'error' => $e->getMessage()]);
+            $capture = null;
+        }
+
+        if (! $capture) {
+            return $this->notCompleted();
+        }
+
+        $payment->markCompleted($capture);
+
+        return $this->thankYou();
     }
 
     public function donate_cancel(Request $request)
@@ -137,5 +138,19 @@ class PaymentController extends Controller
         flash()->info(__('front.payment_canceled'));
 
         return redirect()->route('front.donations');
+    }
+
+    private function notCompleted()
+    {
+        flash()->warning(__('front.payment_not_completed'));
+
+        return redirect()->route('front.index');
+    }
+
+    private function thankYou()
+    {
+        flash()->success(__('front.payment_success'));
+
+        return redirect()->route(Auth::check() ? 'front.account' : 'front.index');
     }
 }

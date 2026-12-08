@@ -13,7 +13,6 @@
                     <div class="h-100 p-5">
                         <form action="{{ route('front.donate_process') }}" method="POST">
                             @csrf
-                            <input type="hidden" name="payment_gateway" value="stripe">
                             <div class="row g-3">
                                 <div class="col-12">
                                     <div class="form-floating">
@@ -27,6 +26,7 @@
                                 </div>
                                 <div class="col-12">
                                     <x-amount-picker prefix="quick-amount" />
+                                    <x-payment-method prefix="quick-method" />
                                 </div>
                                 @auth
                                     <div class="col-12 text-start">

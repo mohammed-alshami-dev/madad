@@ -50,7 +50,10 @@ php artisan serve
 
 حساب الأدمن الافتراضي: `admin@madad.test` / `password` (غيّره من `ADMIN_EMAIL` و `ADMIN_PASSWORD` قبل النشر).
 
-## 💳 تفعيل الدفع (Stripe)
+## 💳 تفعيل الدفع (Stripe و PayPal)
+التجربة المجانية: Stripe في وضع **Test** (مفاتيح `pk_test_` و `sk_test_`، بطاقة `4242 4242 4242 4242`) و PayPal في وضع **Sandbox** (حسابات وهمية بدون فلوس حقيقية).
+
+### Stripe
 1. من لوحة Stripe خذ المفاتيح وضعها في `.env`:
 ```env
 STRIPE_KEY=pk_...
@@ -59,6 +62,17 @@ STRIPE_CURRENCY=usd
 ```
 2. أضف Webhook على الرابط `https://your-domain/stripe/webhook` للأحداث `checkout.session.completed` و `checkout.session.expired`، وضع مفتاح التوقيع في `STRIPE_WEBHOOK_SECRET`.
 3. للتجربة محلياً: `stripe listen --forward-to localhost:8000/stripe/webhook`.
+
+### PayPal (Sandbox)
+1. ادخل إلى https://developer.paypal.com ← Apps & Credentials ← وضع **Sandbox** ← Create App.
+2. انسخ `Client ID` و `Secret` إلى `.env`:
+```env
+PAYPAL_MODE=sandbox
+PAYPAL_CLIENT_ID=...
+PAYPAL_SECRET=...
+PAYPAL_CURRENCY=usd
+```
+3. للتجربة سجّل الدخول بحساب Buyer من Sandbox ← Testing Tools ← Sandbox Accounts. للإنتاج غيّر `PAYPAL_MODE=live` ومفاتيح الـ Live.
 
 بدون هذه المفاتيح يعمل الموقع كاملاً، لكن زر التبرع يعرض رسالة أن الدفع غير مفعّل.
 

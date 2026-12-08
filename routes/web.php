@@ -46,6 +46,9 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
         Route::get('/payment/success', [PaymentController::class, 'donate_success'])
             ->name('donate_success'); // هذا هو الرابط اللي استدعيناه في الكنترولر
 
+        Route::get('/payment/paypal', [PaymentController::class, 'paypal_return'])
+            ->name('paypal_return');
+
         Route::get('/payment/cancel', [PaymentController::class, 'donate_cancel'])
             ->name('donate_cancel');
 

@@ -1,0 +1,50 @@
+/* Payment method choice: two equal tiles, the chosen one gets the forest outline */
+.pay-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.pay-methods-title {
+    grid-column: 1 / -1;
+    float: none;
+    width: auto;
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pay-method {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 52px;
+    padding: .5rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+}
+
+.pay-method:hover {
+    border-color: var(--forest);
+}
+
+.btn-check:checked + .pay-method {
+    border-color: var(--forest);
+    background: rgba(31, 77, 58, .06);
+    box-shadow: 0 0 0 1px var(--forest);
+}
+
+.btn-check:focus-visible + .pay-method {
+    outline: 3px solid var(--bs-primary);
+    outline-offset: 2px;
+}

@@ -119,7 +119,10 @@ return [
     'campaign_reached' => 'This campaign has reached its goal. Thank you to everyone who gave! You can still donate to support more families.',
     'campaign_donations_count' => 'Donations',
     'donate_to_campaign' => 'Donate to this campaign',
-    'secure_payment_note' => 'You will be taken to a secure Stripe payment page.',
+    'secure_payment_note' => 'You will be taken to a secure payment page.',
+    'payment_method' => 'Pay with',
+    'method_card' => 'Card',
+    'method_paypal' => 'PayPal',
     'other_campaigns' => 'Other campaigns',
     'share_campaign' => 'Share the campaign',
 

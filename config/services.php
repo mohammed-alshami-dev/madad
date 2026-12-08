@@ -21,6 +21,14 @@ return [
         'currency' => env('STRIPE_CURRENCY', 'usd'),
     ],
 
+    // "sandbox" uses PayPal's test money; set PAYPAL_MODE=live only with real credentials.
+    'paypal' => [
+        'mode' => env('PAYPAL_MODE', 'sandbox'),
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+        'secret' => env('PAYPAL_SECRET'),
+        'currency' => env('PAYPAL_CURRENCY', 'usd'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
