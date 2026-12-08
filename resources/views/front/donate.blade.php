@@ -46,6 +46,3 @@
     @include('front.partials.newsletter')
 @endsection
 
-@section('js')
-    <script src="{{ asset('js/campaign-gallery.js') }}"></script>
-@endsection

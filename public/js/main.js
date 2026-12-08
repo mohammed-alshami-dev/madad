@@ -1,134 +1,99 @@
 (function ($) {
     "use strict";
 
-    // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
-    };
-    spinner();
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // ---- Wired once for the whole session (listeners sit on window/document) ----
 
-    // Initiate the wowjs
-    new WOW().init();
-
-
-    // Sticky Navbar
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 90) {
-            $('.nav-bar').addClass('fixed-top').css('padding', '0');
-        } else {
-            $('.nav-bar').removeClass('fixed-top').css('padding', '0px 90px');
-        }
+    // Header: add a shadow once the page scrolls; back-to-top button
+    $(window).on('scroll', function () {
+        var y = $(this).scrollTop();
+        $('.site-header').toggleClass('is-scrolled', y > 10);
+        $('.back-to-top').toggle(y > 300);
     });
-
-
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
-        } else {
-            $('.back-to-top').fadeOut('slow');
-        }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+    $(document).on('click', '.back-to-top', function () {
+        $('html, body').animate({scrollTop: 0}, reduceMotion ? 0 : 600);
         return false;
     });
 
+    // ---- Per-page setup: runs on every Turbo visit ----
 
-    // Modal Video
-    $(document).ready(function () {
-        var $videoSrc;
-        $('.btn-play').click(function () {
-            $videoSrc = $(this).data("src");
+    function initHero() {
+        var isRtl = $("html").attr("dir") === "rtl";
+        var $hero = $(".hero-carousel");
+        if (!$hero.length) return;
+
+        $hero.owlCarousel({
+            animateOut: reduceMotion ? false : 'fadeOut',
+            rtl: isRtl,
+            items: 1,
+            autoplay: !reduceMotion && $hero.children().length > 1,
+            autoplayTimeout: 7000,
+            autoplayHoverPause: true,
+            smartSpeed: reduceMotion ? 0 : 700,
+            dots: true,
+            loop: $hero.children().length > 1,
+            nav: true,
+            navElement: 'button type="button"',
+            navText: [
+                '<i class="bi bi-chevron-' + (isRtl ? 'right' : 'left') + '" aria-hidden="true"></i>',
+                '<i class="bi bi-chevron-' + (isRtl ? 'left' : 'right') + '" aria-hidden="true"></i>'
+            ]
         });
-        console.log($videoSrc);
-
-        $('#videoModal').on('shown.bs.modal', function (e) {
-            $("#video").attr('src', $videoSrc + "?autoplay=1&amp;modestbranding=1&amp;showinfo=0");
-        })
-
-        $('#videoModal').on('hide.bs.modal', function (e) {
-            $("#video").attr('src', $videoSrc);
-        })
-    });
-
-
-    // Facts counter
-    $('[data-toggle="counter-up"]').counterUp({
-        delay: 10,
-        time: 2000
-    });
-
-
-    // Donation progress bars are sized in the markup (works without JS).
-
-
-    // Header carousel
-    // Header: add a shadow once the page scrolls
-    var $header = $('.site-header');
-    var onScroll = function () { $header.toggleClass('is-scrolled', $(window).scrollTop() > 10); };
-    $(window).on('scroll', onScroll); onScroll();
-
-    // Hero carousel: gentle fade, pauses on hover/focus, no autoplay when the user prefers reduced motion
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var isRtl = $("html").attr("dir") === "rtl";
-    var $hero = $(".hero-carousel");
-    $hero.owlCarousel({
-        animateOut: reduceMotion ? false : 'fadeOut',
-        rtl: isRtl,
-        items: 1,
-        autoplay: !reduceMotion && $hero.children().length > 1,
-        autoplayTimeout: 7000,
-        autoplayHoverPause: true,
-        smartSpeed: reduceMotion ? 0 : 700,
-        dots: true,
-        loop: $hero.children().length > 1,
-        nav: true,
-        navElement: 'button type="button"',
-        navText: [
-            '<i class="bi bi-chevron-' + (isRtl ? 'right' : 'left') + '" aria-hidden="true"></i>',
-            '<i class="bi bi-chevron-' + (isRtl ? 'left' : 'right') + '" aria-hidden="true"></i>'
-        ]
-    });
-    $hero.find('.owl-prev, .owl-next').removeAttr('role');
-    $hero.find('.owl-prev').attr('aria-label', $hero.closest('.hero').data('prev'));
-    $hero.find('.owl-next').attr('aria-label', $hero.closest('.hero').data('next'));
-    var labelDots = function () {
-        $hero.find('.owl-dot').each(function (i) {
-            $(this).attr({ role: 'button', tabindex: 0, 'aria-label': (i + 1), 'aria-pressed': $(this).hasClass('active') });
+        $hero.find('.owl-prev, .owl-next').removeAttr('role');
+        $hero.find('.owl-prev').attr('aria-label', $hero.closest('.hero').data('prev'));
+        $hero.find('.owl-next').attr('aria-label', $hero.closest('.hero').data('next'));
+        var labelDots = function () {
+            $hero.find('.owl-dot').each(function (i) {
+                $(this).attr({ role: 'button', tabindex: 0, 'aria-label': (i + 1), 'aria-pressed': $(this).hasClass('active') });
+            });
+        };
+        labelDots();
+        $hero.on('changed.owl.carousel', function () { setTimeout(labelDots, 0); });
+        $hero.on('keydown', '.owl-dot', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
         });
-    };
-    labelDots();
-    $hero.on('changed.owl.carousel', function () { setTimeout(labelDots, 0); });
-    $hero.on('keydown', '.owl-dot', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
+        $hero.on('focusin', function () { $hero.trigger('stop.owl.autoplay'); });
+        $hero.on('focusout', function () { if (!reduceMotion) $hero.trigger('play.owl.autoplay', [7000]); });
+
+
+    }
+
+    function initTestimonials() {
+        var $t = $(".testimonial-carousel");
+        if (!$t.length) return;
+        $t.owlCarousel({
+            items: 1,
+            rtl: $("html").attr("dir") === "rtl",
+            autoplay: !reduceMotion,
+            smartSpeed: reduceMotion ? 0 : 1000,
+            animateIn: reduceMotion ? false : 'fadeIn',
+            animateOut: reduceMotion ? false : 'fadeOut',
+            dots: false,
+            loop: true,
+            nav: true,
+            navText: [
+                '<i class="bi bi-chevron-left"></i>',
+                '<i class="bi bi-chevron-right"></i>'
+            ]
+        });
+    }
+
+    function initCounters() {
+        $('[data-toggle="counter-up"]').counterUp({delay: 10, time: reduceMotion ? 1 : 2000});
+    }
+
+    $(document).on('turbo:load', function () {
+        $('.site-header').toggleClass('is-scrolled', $(window).scrollTop() > 10);
+        $('.back-to-top').toggle($(window).scrollTop() > 300);
+        initHero();
+        initTestimonials();
+        initCounters();
     });
-    $hero.on('focusin', function () { $hero.trigger('stop.owl.autoplay'); });
-    $hero.on('focusout', function () { if (!reduceMotion) $hero.trigger('play.owl.autoplay', [7000]); });
 
-
-    // Testimonials carousel
-    $(".testimonial-carousel").owlCarousel({
-        items: 1,
-         rtl:$("html").attr("lang") == "ar" ? true : false,
-        autoplay: true,
-        smartSpeed: 1000,
-        animateIn: 'fadeIn',
-        animateOut: 'fadeOut',
-        dots: false,
-        loop: true,
-        nav: true,
-        navText : [
-            '<i class="bi bi-chevron-left"></i>',
-            '<i class="bi bi-chevron-right"></i>'
-        ]
+    // Turbo caches a snapshot of each page: tear carousels down first so the cached copy is clean.
+    $(document).on('turbo:before-cache', function () {
+        $('.owl-carousel').trigger('destroy.owl.carousel');
     });
-
 
 })(jQuery);
-

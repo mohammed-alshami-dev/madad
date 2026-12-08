@@ -37,7 +37,7 @@
                 <div class="d-flex mt-4">
                     <a class="btn btn-primary py-3 px-4 me-3" href="{{ route('front.donations') }}">{{ __('front.donate_now') }}</a>
                     @guest
-                        <a class="btn btn-secondary py-3 px-4" href="{{ route('register') }}">{{ __('front.join_us') }}</a>
+                        <a class="btn btn-secondary py-3 px-4" href="{{ route('register') }}" data-turbo="false">{{ __('front.join_us') }}</a>
                     @endguest
                 </div>
             </div>

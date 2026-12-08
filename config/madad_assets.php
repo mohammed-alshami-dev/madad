@@ -8,4 +8,7 @@ return [
         'hero', 'hero-controls', 'hero-trust', 'hero-responsive',
         'campaign-card', 'campaign-page', 'donate-panel', 'amount-picker', 'donate-form', 'page-header',
     ],
+
+    // Front-end JS files in public/js/, loaded (deferred, in order) in the <head>.
+    'js' => ['vendor/turbo', 'turbo-setup', 'amount-picker', 'campaign-gallery', 'main'],
 ];
