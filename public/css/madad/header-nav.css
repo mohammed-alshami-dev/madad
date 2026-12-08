@@ -106,3 +106,24 @@
         margin: .25rem 0;
     }
 }
+
+/* One line per link, however many links there are (admin sees the most) */
+.main-nav .navbar-nav .nav-link,
+.btn-donate {
+    white-space: nowrap;
+}
+
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+    .main-nav .navbar-nav .nav-link {
+        padding-inline: .6rem;
+        font-size: .95rem;
+    }
+
+    .main-nav .navbar-nav .nav-link.lang-switch {
+        padding-inline: .8rem;
+    }
+
+    .main-nav .btn-donate {
+        padding-inline: 1rem;
+    }
+}
