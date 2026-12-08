@@ -65,8 +65,8 @@
                         @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                             @if ($localeCode !== app()->getLocale())
                                 <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                    hreflang="{{ $localeCode }}" lang="{{ $localeCode }}" class="nav-item nav-link"><i
-                                        class="fa fa-globe me-1" aria-hidden="true"></i>{{ $properties['native'] }}</a>
+                                    hreflang="{{ $localeCode }}" lang="{{ $localeCode }}" class="nav-item nav-link lang-switch"
+                                    title="{{ __('front.switch_language') }}"><i class="fa fa-language" aria-hidden="true"></i><span>{{ $properties['native'] }}</span></a>
                             @endif
                         @endforeach
 

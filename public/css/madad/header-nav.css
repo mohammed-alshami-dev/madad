@@ -76,3 +76,33 @@
         padding: .5rem 1rem;
     }
 }
+
+/* Language switch: a visible pill button with an icon */
+.main-nav .navbar-nav .nav-link.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .4rem 1rem;
+    border: 1.5px solid #cfdad7;
+    border-radius: 999px;
+    color: var(--forest);
+    font-weight: 600;
+}
+
+.main-nav .navbar-nav .nav-link.lang-switch i {
+    font-size: 1.25rem;
+}
+
+.main-nav .navbar-nav .nav-link.lang-switch:hover {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+}
+
+@media (max-width: 1199.98px) {
+    .main-nav .navbar-nav .nav-link.lang-switch {
+        align-self: flex-start;
+        margin: .25rem 0;
+    }
+}

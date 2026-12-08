@@ -211,4 +211,5 @@ return [
     'raised_of_goal' => 'raised of :goal goal',
     'choose_amount' => 'Choose a donation amount',
     'donate_amount' => 'Donate :amount',
+    'switch_language' => 'Change language',
 ];

@@ -211,4 +211,5 @@ return [
     'raised_of_goal' => 'تم جمعه من هدف :goal',
     'choose_amount' => 'اختر مبلغ التبرع',
     'donate_amount' => 'تبرّع بمبلغ :amount',
+    'switch_language' => 'تغيير اللغة',
 ];
