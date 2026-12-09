@@ -1,0 +1,58 @@
+/* Numbers: same fonts, lining figures with equal width so amounts,
+   progress percentages and animated counters line up and don't jitter. */
+body {
+    font-variant-numeric: lining-nums;
+}
+
+[data-toggle="counter-up"],
+.progress,
+.counter,
+table td,
+table th {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--bs-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Global polish: rounded buttons, no shouting labels
+   ========================================================================== */
+.btn:not(.btn-square):not(.btn-sm-square):not(.btn-lg-square):not(.btn-link) {
+    border-radius: 999px;
+}
+
+.btn-primary {
+    color: #1f1a0a;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #1f1a0a;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+.back-to-top {
+    border-radius: 50%;
+}
+
+.footer .copyright {
+    padding-bottom: 1.5rem;
+}
+
+/* Labels are written as sentences, not shouted */
+.btn,
+.footer h4 {
+    text-transform: none;
+    letter-spacing: 0;
+}

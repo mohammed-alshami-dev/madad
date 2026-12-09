@@ -15,7 +15,7 @@
                         @endphp
                         @foreach ($statItems as $item)
                             @php $dark = in_array($loop->iteration, [2, 3]); @endphp
-                            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.{{ $loop->iteration * 2 - 1 }}s">
+                            <div class="col-sm-6">
                                 <div class="text-center py-5 px-4 h-100 {{ $dark ? 'bg-secondary' : 'bg-primary' }}">
                                     <i class="fa {{ $item['icon'] }} fa-3x {{ $dark ? 'text-primary' : 'text-secondary' }} mb-3"></i>
                                     <h1 class="display-5 mb-0 {{ $dark ? 'text-white' : '' }}" data-toggle="counter-up">
@@ -28,17 +28,16 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <p class="section-title bg-white text-start text-primary pe-3">{{ __('front.feature_label') }}</p>
-                <h1 class="display-6 mb-4 wow fadeIn" data-wow-delay="0.2s">{{ setting('feature_title') }}</h1>
-                <p class="mb-4 wow fadeIn" data-wow-delay="0.3s">{{ setting('feature_description') }}</p>
+                <h1 class="display-6 mb-4">{{ setting('feature_title') }}</h1>
+                <p class="mb-4">{{ setting('feature_description') }}</p>
                 @foreach ([1, 2, 3] as $i)
-                    <p class="text-dark wow fadeIn" data-wow-delay="0.{{ $i + 3 }}s"><i
+                    <p class="text-dark"><i
                             class="fa fa-check text-primary me-2"></i>{{ __("front.feature_point_$i") }}</p>
                 @endforeach
-                <div class="d-flex mt-4 wow fadeIn" data-wow-delay="0.7s">
+                <div class="d-flex mt-4">
                     <a class="btn btn-primary py-3 px-4 me-3" href="{{ route('front.donations') }}">{{ __('front.donate_now') }}</a>
                     @guest
-                        <a class="btn btn-secondary py-3 px-4" href="{{ route('register') }}">{{ __('front.join_us') }}</a>
+                        <a class="btn btn-secondary py-3 px-4" href="{{ route('register') }}" data-turbo="false">{{ __('front.join_us') }}</a>
                     @endguest
                 </div>
             </div>

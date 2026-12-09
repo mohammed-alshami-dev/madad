@@ -1,0 +1,129 @@
+.btn-donate {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .55rem 1.25rem;
+    border-radius: 999px;
+    color: #1f1a0a;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(255, 172, 0, .35);
+}
+
+.btn-donate:hover {
+    color: #1f1a0a;
+    transform: translateY(-1px);
+}
+
+.main-nav .navbar-toggler {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #dce5e3;
+    border-radius: 10px;
+    color: var(--bs-secondary);
+    font-size: 1.2rem;
+}
+
+.main-nav .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(26, 104, 91, .3);
+}
+
+@media (max-width: 1199.98px) {
+    .main-nav .navbar-collapse {
+        margin-top: .75rem;
+        padding-top: .5rem;
+        border-top: 1px solid #e4ebe9;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+    }
+
+    .main-nav .navbar-nav {
+        margin: 0;
+        border: 0;
+    }
+
+    .main-nav .navbar-nav .nav-link {
+        padding: .8rem .5rem;
+    }
+
+    .main-nav .navbar-nav .nav-link.active {
+        background: rgba(26, 104, 91, .08);
+    }
+
+    .nav-aux {
+        margin-top: .5rem;
+        padding-top: .5rem;
+        border-top: 1px solid #e4ebe9;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .brand-text small {
+        display: none;
+    }
+
+    .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-text strong {
+        font-size: 1.45rem;
+    }
+
+    .btn-donate {
+        padding: .5rem 1rem;
+    }
+}
+
+/* Language switch: a visible pill button with an icon */
+.main-nav .navbar-nav .nav-link.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .4rem 1rem;
+    border: 1.5px solid #cfdad7;
+    border-radius: 999px;
+    color: var(--forest);
+    font-weight: 600;
+}
+
+.main-nav .navbar-nav .nav-link.lang-switch i {
+    font-size: 1.25rem;
+}
+
+.main-nav .navbar-nav .nav-link.lang-switch:hover {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+}
+
+@media (max-width: 1199.98px) {
+    .main-nav .navbar-nav .nav-link.lang-switch {
+        align-self: flex-start;
+        margin: .25rem 0;
+    }
+}
+
+/* One line per link, however many links there are (admin sees the most) */
+.main-nav .navbar-nav .nav-link,
+.btn-donate {
+    white-space: nowrap;
+}
+
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+    .main-nav .navbar-nav .nav-link {
+        padding-inline: .6rem;
+        font-size: .95rem;
+    }
+
+    .main-nav .navbar-nav .nav-link.lang-switch {
+        padding-inline: .8rem;
+    }
+
+    .main-nav .btn-donate {
+        padding-inline: 1rem;
+    }
+}

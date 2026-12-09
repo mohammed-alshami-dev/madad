@@ -7,7 +7,7 @@
 */
 
 return [
-    'uploads/campaigns/madad-food.jpg' => [
+    'uploads/campaigns/madad-food.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -15,7 +15,7 @@ return [
         'description' => 'Displaced Palestinians gather to receive food from a charity in Deir el-Balah, Gaza Strip',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-food-2.jpg' => [
+    'uploads/campaigns/madad-food-2.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -23,7 +23,7 @@ return [
         'description' => 'Displaced Palestinians in Deir el-Balah line up to receive food provided by charitable organizations.',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-kitchen.jpg' => [
+    'uploads/campaigns/madad-kitchen.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -31,7 +31,7 @@ return [
         'description' => 'Displaced Palestinians receive food from charitable Tekiya during Ramadan in Deir el-Balah, Gaza Strip',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-water.jpg' => [
+    'uploads/campaigns/madad-water.webp' => [
         'author' => 'Fadi Thabet',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -39,7 +39,7 @@ return [
         'description' => 'People think of nothing but securing a few liters of water to meet their most basic daily needs. The water crisis here is severe—perhaps the most urgent struggl',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-winter.jpg' => [
+    'uploads/campaigns/madad-winter.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -47,7 +47,7 @@ return [
         'description' => 'Flooded tents of displaced Palestinians due to heavy rain in Deir el-Balah, Gaza Strip.',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-winter-2.jpg' => [
+    'uploads/campaigns/madad-winter-2.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -55,7 +55,7 @@ return [
         'description' => 'A displaced girl stands in front of her tent in Deir el-Balah',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-education.jpg' => [
+    'uploads/campaigns/madad-education.webp' => [
         'author' => 'Al Jazeera English',
         'license' => 'CC BY-SA 2.0',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/2.0/',
@@ -63,7 +63,7 @@ return [
         'description' => 'Palestinian children in the Gaza Strip have returned to school after summer break but faces overcrowding in classroom and shortages of supplies.',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-education-2.jpg' => [
+    'uploads/campaigns/madad-education-2.webp' => [
         'author' => 'Eman Mohammed',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -71,7 +71,7 @@ return [
         'description' => '(2011 Education for All Global Monitoring Report) -Sabha,6, getting ready to walk to school from her house on the borders eastern Gaza strip, where she and her ',
         'modified' => true,
     ],
-    'uploads/campaigns/madad-children.jpg' => [
+    'uploads/campaigns/madad-children.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -79,7 +79,7 @@ return [
         'description' => 'Displaced child stand in front of his tent at a shelter after Israeli army orders to evacuate east of Deir el-Balah, Gaza Strip',
         'modified' => true,
     ],
-    'uploads/sliders/madad-slide-1.jpg' => [
+    'uploads/sliders/madad-slide-1.webp' => [
         'author' => 'Saied Albayya',
         'license' => 'CC0',
         'license_url' => 'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -87,7 +87,7 @@ return [
         'description' => '500px provided description: Sunset from the beach of Gaza City [#sea ,#beach ,#Sunset ,#?????? ,#???????]',
         'modified' => true,
     ],
-    'uploads/sliders/madad-slide-2.jpg' => [
+    'uploads/sliders/madad-slide-2.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
@@ -95,7 +95,7 @@ return [
         'description' => 'An aerial view of Al-Mawasi area where displaced Palestinians live in tents, Gaza Strip',
         'modified' => true,
     ],
-    'uploads/sliders/madad-slide-3.jpg' => [
+    'uploads/sliders/madad-slide-3.webp' => [
         'author' => 'Manar al Zraiy',
         'license' => 'CC BY-SA 3.0',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/',
@@ -103,7 +103,7 @@ return [
         'description' => 'Sunset in Deir al-Balah beach on the Mediterranean Sea. شاطئ دير البلح على البحر الابيض المتوسط وقت الغروب',
         'modified' => true,
     ],
-    'uploads/settings/madad-about.jpg' => [
+    'uploads/settings/madad-about.webp' => [
         'author' => 'Ashraf Amra',
         'license' => 'CC BY-SA 3.0 igo',
         'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/igo/',

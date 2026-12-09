@@ -33,7 +33,6 @@ return [
     'strip_text' => 'كل تبرع عبر مدد يذهب إلى حملة محددة، فترى أين وصل وكم بقي على الهدف.',
 
     // About
-    'about_label' => 'من نحن',
     'about_title' => 'مدد.. يدٌ ممدودة لأهل غزة',
     'about_description' => 'مدد منصة تبرعات مخصصة لأهل قطاع غزة. نجمع تبرعاتكم في حملات واضحة الهدف: غذاء وماء ومأوى وتعليم وصحة، ونعرض لكل حملة المبلغ المطلوب وما تم جمعه، حتى تعرف أين يذهب كل دولار.',
     'mission_title' => 'رسالتنا',
@@ -62,7 +61,6 @@ return [
     'feature_point_3' => 'كل تبرع مرتبط بحملة محددة.',
 
     // Campaigns
-    'donation_label' => 'الحملات',
     'donation_title' => 'حملات مدد لأهل غزة',
     'raised' => 'تم جمع',
     'goal' => 'الهدف',
@@ -73,7 +71,6 @@ return [
     'banner_description' => 'مع كل منخفض جوي تغرق آلاف الخيام. ساهم في حملة الشتاء وساعد عائلة على تجاوز البرد والمطر.',
 
     // Events
-    'event_label' => 'الفعاليات',
     'event_title' => 'كن جزءاً من العون',
 
     // Quick donate
@@ -122,12 +119,14 @@ return [
     'campaign_reached' => 'وصلت الحملة إلى هدفها، شكراً لكل من ساهم. ما زال بإمكانك التبرع لدعم المزيد من العائلات.',
     'campaign_donations_count' => 'عدد التبرعات',
     'donate_to_campaign' => 'تبرّع لهذه الحملة',
-    'secure_payment_note' => 'ستنتقل إلى صفحة دفع آمنة عبر Stripe.',
+    'secure_payment_note' => 'ستنتقل إلى صفحة دفع آمنة.',
+    'payment_method' => 'طريقة الدفع',
+    'method_card' => 'بطاقة بنكية',
+    'method_paypal' => 'PayPal',
     'other_campaigns' => 'حملات أخرى',
     'share_campaign' => 'شارك الحملة',
 
     // Contact
-    'contact_label' => 'تواصل معنا',
     'contact_title' => 'عندك سؤال أو اقتراح؟ راسلنا',
     'contact_description' => 'نسعد بتواصلك معنا بخصوص الحملات أو التبرعات أو التطوع، وسنرد عليك في أقرب وقت.',
     'subject' => 'الموضوع',
@@ -188,4 +187,28 @@ return [
     'confirm_subtitle' => 'هذه منطقة محمية، أكّد كلمة المرور للمتابعة.',
     'confirm' => 'تأكيد',
     'verify_title' => 'تأكيد البريد الإلكتروني',
+
+    // Header & hero
+    'skip_to_content' => 'تخطَّ إلى المحتوى',
+    'brand_tagline' => 'العون الذي لا ينقطع',
+    'hero_label' => 'حملات مدد',
+    'hero_eyebrow' => 'معاً لأهل غزة',
+    'trust_secure_title' => 'دفع آمن',
+    'trust_secure_text' => 'تبرّعك يتم عبر Stripe ببطاقتك مباشرة',
+    'trust_progress_title' => 'تقدّم واضح',
+    'trust_progress_text' => 'ترى المبلغ المجموع والمتبقي لكل حملة',
+    'trust_account_title' => 'سجل تبرعاتك',
+    'trust_account_text' => 'تابع كل تبرعاتك من حسابك',
+    'carousel_prev' => 'الشريحة السابقة',
+    'carousel_next' => 'الشريحة التالية',
+
+    // Donation page
+    'impact_title' => 'ماذا يغطي تبرعك',
+    'impact_units' => ':count × :unit',
+    'impact_share' => ':percent% من :unit',
+    'impact_basis' => 'التكلفة التقديرية لـ :unit: :cost.',
+    'raised_of_goal' => 'تم جمعه من هدف :goal',
+    'choose_amount' => 'اختر مبلغ التبرع',
+    'donate_amount' => 'تبرّع بمبلغ :amount',
+    'switch_language' => 'تغيير اللغة',
 ];

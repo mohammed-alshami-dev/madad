@@ -1,0 +1,47 @@
+/* Campaigns filter */
+.campaign-filter .btn {
+    border-radius: 50rem;
+}
+
+/* Contact cards */
+.contact-card {
+    border-bottom: 3px solid var(--bs-primary);
+}
+
+.contact-card a {
+    word-break: break-word;
+}
+
+/* Pagination in brand colours */
+.pagination .page-link {
+    color: var(--bs-dark);
+    border-radius: 0 !important;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: var(--bs-dark);
+}
+
+[dir="rtl"] .pagination {
+    padding-right: 0;
+}
+
+/* Form validation feedback stays aligned with the text direction */
+[dir="rtl"] .form-floating > label {
+    right: 0;
+    left: auto;
+}
+
+[dir="rtl"] .form-select {
+    background-position: left .75rem center;
+    padding-right: .75rem;
+    padding-left: 2.25rem;
+}
+
+
+/* Auth pages */
+.auth-card {
+    border-top: 4px solid var(--bs-primary);
+}

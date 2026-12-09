@@ -44,7 +44,7 @@
             <div class="row g-5">
                 <!-- Donations history -->
                 <div class="col-lg-8">
-                    <p class="section-title bg-white text-start text-primary pe-3">{{ __('front.account_donations') }}</p>
+                    <h2 class="h3 mb-4">{{ __('front.account_donations') }}</h2>
                     @if ($donations->isEmpty())
                         <div class="bg-light p-5 text-center">
                             <p class="fs-5 mb-4">{{ __('front.account_no_donations') }}</p>

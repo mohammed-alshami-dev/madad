@@ -44,6 +44,8 @@ class Campaign extends Model
         return [
             'title' => 'array',
             'content' => 'array',
+            'unit_label' => 'array',
+            'unit_cost' => 'float',
         ];
     }
 

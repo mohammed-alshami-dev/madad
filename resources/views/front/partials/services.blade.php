@@ -3,7 +3,7 @@
     <div class="container-fluid py-5">
         <div class="container">
             <div class="row g-5">
-                <div class="col-md-12 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="col-md-12 col-lg-4 col-xl-3">
                     <div class="service-title">
                         <h1 class="display-6 mb-4">{{ setting('service_title') }}</h1>
                         <p class="fs-5 mb-0">{{ setting('service_description') }}</p>
@@ -12,7 +12,7 @@
                 <div class="col-md-12 col-lg-8 col-xl-9">
                     <div class="row g-5">
                         @foreach ($services as $service)
-                            <div class="col-sm-6 col-md-4 wow fadeIn" data-wow-delay="0.{{ $loop->iteration }}s">
+                            <div class="col-sm-6 col-md-4">
                                 <div class="service-item h-100">
                                     <div class="btn-square bg-light mb-4">
                                         @if (\Illuminate\Support\Str::startsWith($service->icon, 'fa'))

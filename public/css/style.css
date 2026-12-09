@@ -144,7 +144,7 @@
 /*** Header Carousel ***/
 .header-carousel {
     position: relative;
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .page-header {
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -355,7 +355,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -413,7 +413,7 @@
 /*** Banner ***/
 .banner .banner-inner {
     position: relative;
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -454,7 +454,7 @@
 /*** Donate ***/
 .donate .donate-text {
     position: relative;
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -531,7 +531,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: url(../img/bg.jpg) center center no-repeat;
+    background: url(../img/bg.webp) center center no-repeat;
     background-size: cover;
 }
 
@@ -591,7 +591,7 @@
 /*** Footer ***/
 .footer {
     color: var(--bs-tertiary);
-    background: linear-gradient(rgba(5, 19, 17, .95), rgba(5, 19, 17, .95)), url(../img/bg-footer.jpg) center center no-repeat;
+    background: linear-gradient(rgba(5, 19, 17, .95), rgba(5, 19, 17, .95)), url(../img/bg-footer.webp) center center no-repeat;
     background-size: cover;
 }
 

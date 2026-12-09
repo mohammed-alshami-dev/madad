@@ -33,7 +33,6 @@ return [
     'strip_text' => 'Every donation through Madad goes to a specific campaign, so you can see where it went and how close it is to the goal.',
 
     // About
-    'about_label' => 'About Us',
     'about_title' => 'Madad: a hand extended to the people of Gaza',
     'about_description' => 'Madad is a donation platform dedicated to the people of the Gaza Strip. We gather your donations into campaigns with clear goals for food, water, shelter, education and health, and show what each campaign needs and what has been raised, so you know where every dollar goes.',
     'mission_title' => 'Our Mission',
@@ -62,7 +61,6 @@ return [
     'feature_point_3' => 'Every donation is linked to a specific campaign.',
 
     // Campaigns
-    'donation_label' => 'Campaigns',
     'donation_title' => 'Madad Campaigns for Gaza',
     'raised' => 'Raised',
     'goal' => 'Goal',
@@ -73,7 +71,6 @@ return [
     'banner_description' => 'With every winter storm, thousands of tents flood. Support the winter campaign and help a family get through the cold and the rain.',
 
     // Events
-    'event_label' => 'Events',
     'event_title' => 'Be Part of the Support',
 
     // Quick donate
@@ -122,12 +119,14 @@ return [
     'campaign_reached' => 'This campaign has reached its goal. Thank you to everyone who gave! You can still donate to support more families.',
     'campaign_donations_count' => 'Donations',
     'donate_to_campaign' => 'Donate to this campaign',
-    'secure_payment_note' => 'You will be taken to a secure Stripe payment page.',
+    'secure_payment_note' => 'You will be taken to a secure payment page.',
+    'payment_method' => 'Pay with',
+    'method_card' => 'Card',
+    'method_paypal' => 'PayPal',
     'other_campaigns' => 'Other campaigns',
     'share_campaign' => 'Share the campaign',
 
     // Contact
-    'contact_label' => 'Contact',
     'contact_title' => 'Have a question or a suggestion? Write to us',
     'contact_description' => 'We are happy to hear from you about campaigns, donations or volunteering, and we will reply as soon as we can.',
     'subject' => 'Subject',
@@ -188,4 +187,28 @@ return [
     'confirm_subtitle' => 'This is a secure area. Please confirm your password to continue.',
     'confirm' => 'Confirm',
     'verify_title' => 'Verify Your Email',
+
+    // Header & hero
+    'skip_to_content' => 'Skip to content',
+    'brand_tagline' => 'Support that never ends',
+    'hero_label' => 'Madad campaigns',
+    'hero_eyebrow' => 'Together for Gaza',
+    'trust_secure_title' => 'Secure payment',
+    'trust_secure_text' => 'Donate by card directly through Stripe',
+    'trust_progress_title' => 'Clear progress',
+    'trust_progress_text' => 'See raised and remaining amounts for every campaign',
+    'trust_account_title' => 'Your donation history',
+    'trust_account_text' => 'Track all your donations from your account',
+    'carousel_prev' => 'Previous slide',
+    'carousel_next' => 'Next slide',
+
+    // Donation page
+    'impact_title' => 'What your gift covers',
+    'impact_units' => ':count × :unit',
+    'impact_share' => ':percent% of a :unit',
+    'impact_basis' => 'Estimated cost of one :unit: :cost.',
+    'raised_of_goal' => 'raised of :goal goal',
+    'choose_amount' => 'Choose a donation amount',
+    'donate_amount' => 'Donate :amount',
+    'switch_language' => 'Change language',
 ];

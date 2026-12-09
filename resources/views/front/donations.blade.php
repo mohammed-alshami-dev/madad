@@ -6,8 +6,7 @@
 
     <div class="container-fluid py-5" id="campaigns">
         <div class="container">
-            <div class="text-center mx-auto mb-4 wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
-                <p class="section-title bg-white text-center text-primary px-3">{{ __('front.donation_label') }}</p>
+            <div class="text-center mx-auto mb-4" style="max-width: 700px;">
                 <h1 class="display-6 mb-3">{{ setting('donation_title') }}</h1>
                 <p class="fs-5 mb-0">{{ __('front.campaigns_intro') }}</p>
             </div>
@@ -25,7 +24,7 @@
 
             <div class="row g-4">
                 @forelse ($campaigns as $campaign)
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.{{ $loop->iteration % 3 + 1 }}s">
+                    <div class="col-md-6 col-lg-4">
                         @include('front.partials.campaign-card', ['campaign' => $campaign])
                     </div>
                 @empty

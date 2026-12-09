@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -42,7 +43,7 @@ class ServiceController extends Controller
         ]);
 
         $path = $request->hasFile('icon')
-            ? $request->file('icon')->store('uploads/services', 'custom')
+            ? ImageStore::store($request->file('icon'), 'uploads/services')
             : trim($request->icon_class);
 
         $service = Service::create([
@@ -98,7 +99,7 @@ class ServiceController extends Controller
         ]);
         if ($request->hasFile('icon')) {
             delete_upload($service->icon);
-            $service->update(['icon' => $request->file('icon')->store('uploads/services', 'custom')]);
+            $service->update(['icon' => ImageStore::store($request->file('icon'), 'uploads/services')]);
         } elseif (filled($request->icon_class) && trim($request->icon_class) !== $service->icon) {
             delete_upload($service->icon);
             $service->update(['icon' => trim($request->icon_class)]);
@@ -106,7 +107,7 @@ class ServiceController extends Controller
 
         //    if ($request->hasFile('icon')) {
         //         delete_upload($statistic->icon);
-        //         $path = $request->file('icon')->store('uploads/statistics', 'custom');
+        //         $path = ImageStore::store($request->file('icon'), 'uploads/statistics');
         //         $statistic->update(['path' => $path]);
         //     }
 

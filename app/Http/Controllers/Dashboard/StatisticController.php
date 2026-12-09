@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Statistic;
 use Illuminate\Http\Request;
@@ -43,7 +44,7 @@ class StatisticController extends Controller
             'icon' => 'required|image|max:4096',
         ]);
 
-        $path = $request->file('icon')->store('uploads/statistics', 'custom');
+        $path = ImageStore::store($request->file('icon'), 'uploads/statistics');
 
         $statistic = Statistic::create([
             'title' => [
@@ -90,7 +91,7 @@ class StatisticController extends Controller
         ]);
         if ($request->hasFile('icon')) {
             delete_upload($statistic->icon);
-            $path = $request->file('icon')->store('uploads/statistics', 'custom');
+            $path = ImageStore::store($request->file('icon'), 'uploads/statistics');
             $statistic->update([
                 'icon' => $path ?? $statistic->icon,
             ]);
@@ -98,7 +99,7 @@ class StatisticController extends Controller
 
         //    if ($request->hasFile('icon')) {
         //         delete_upload($statistic->icon);
-        //         $path = $request->file('icon')->store('uploads/statistics', 'custom');
+        //         $path = ImageStore::store($request->file('icon'), 'uploads/statistics');
         //         $statistic->update(['path' => $path]);
         //     }
 

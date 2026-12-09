@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Inner page header: dark green like the hero, readable breadcrumbs
+   ========================================================================== */
+.page-header {
+    position: relative;
+    background: radial-gradient(circle at 85% 20%, rgba(255, 172, 0, .18), transparent 45%),
+        linear-gradient(135deg, #0f4a40 0%, var(--bs-secondary) 60%, #21806f 100%);
+    overflow: hidden;
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(../../img/bg.webp) center / cover no-repeat;
+    opacity: .06;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.page-header .container {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header h1 {
+    color: #fff;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a {
+    font-size: 1rem;
+}
+
+.page-header .breadcrumb-item a {
+    color: #ffd27a;
+}
+
+.page-header .breadcrumb-item a:hover {
+    color: #fff;
+}
+
+.page-header .breadcrumb-item.active,
+.page-header .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, .85);
+}

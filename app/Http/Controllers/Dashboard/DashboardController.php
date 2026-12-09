@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Models\Campaign;
 use App\Models\Payment;
 use App\Models\User;
@@ -104,7 +105,7 @@ class DashboardController extends Controller
             if ($field['type'] === 'image') {
                 if ($request->hasFile($key)) {
                     delete_upload(Setting::where('key', $key)->value('value'));
-                    Setting::updateOrCreate(['key' => $key], ['value' => $request->file($key)->store('uploads/settings', 'custom')]);
+                    Setting::updateOrCreate(['key' => $key], ['value' => ImageStore::store($request->file($key), 'uploads/settings')]);
                 } elseif ($request->boolean("remove_$key")) {
                     delete_upload(Setting::where('key', $key)->value('value'));
                     Setting::where('key', $key)->delete();

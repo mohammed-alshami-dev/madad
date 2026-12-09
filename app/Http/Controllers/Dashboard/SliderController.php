@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Support\ImageStore;
 use App\Http\Controllers\Controller;
 use App\Models\Slider;
 use Illuminate\Http\Request;
@@ -60,7 +61,7 @@ class SliderController extends Controller
             ],
             'btn2_link' => $request->btn2_link,
         ]);
-        $path = $request->file('image')->store('uploads/sliders', 'custom');
+        $path = ImageStore::store($request->file('image'), 'uploads/sliders');
         $slider->image()->create([
             'path' => $path,
         ]);
@@ -118,7 +119,7 @@ class SliderController extends Controller
             if ($slider->image) {
                 delete_upload($slider->image->path);
             }
-            $path = $request->file('image')->store('uploads/sliders', 'custom');
+            $path = ImageStore::store($request->file('image'), 'uploads/sliders');
             $slider->image()->updateOrCreate([], [
                 'path' => $path,
             ]);
