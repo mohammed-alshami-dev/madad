@@ -50,6 +50,15 @@ php artisan serve
 
 حساب الأدمن الافتراضي: `admin@madad.test` / `password` (غيّره من `ADMIN_EMAIL` و `ADMIN_PASSWORD` قبل النشر).
 
+## 🐳 التشغيل على سيرفر بالدوكر (إنتاج)
+على أي VPS فيه Docker:
+```bash
+git clone https://github.com/mohammed-alshami-dev/madad.git && cd madad
+cp .env.prod.example .env.prod   # عبّي APP_KEY وكلمات السر والدومين
+docker compose -f compose.prod.yaml --env-file .env.prod up -d --build
+```
+أول تشغيل بينفّذ الـ migrations ويضيف المحتوى الأولي وحساب الأدمن. الصور المرفوعة وقاعدة البيانات محفوظة بـ volumes. للـ HTTPS حط قدّامه Caddy أو Nginx Proxy أو Cloudflare.
+
 ## 💳 تفعيل الدفع (Stripe و PayPal)
 التجربة المجانية: Stripe في وضع **Test** (مفاتيح `pk_test_` و `sk_test_`، بطاقة `4242 4242 4242 4242`) و PayPal في وضع **Sandbox** (حسابات وهمية بدون فلوس حقيقية).
 
