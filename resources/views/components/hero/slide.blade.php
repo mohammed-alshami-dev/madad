@@ -16,11 +16,8 @@
             <{{ $heading }} class="hero-title">{{ $title }}</{{ $heading }}>
             <p class="hero-lead">{{ $text }}</p>
             <div class="hero-actions">
-                @if (! $slider || $slider->tr('btn1_text'))
-                    <a class="btn btn-primary btn-lg"
-                        href="{{ $slider ? resolve_link($slider->btn1_link, 'front.donations') : route('front.donations') }}"><i
-                            class="fa fa-heart me-2" aria-hidden="true"></i>{{ $slider ? $slider->tr('btn1_text') : __('front.donate_now') }}</a>
-                @endif
+                <a class="btn btn-primary btn-lg" href="{{ route('front.donations') }}"><i class="fa fa-heart me-2"
+                        aria-hidden="true"></i>{{ __('front.donate_now') }}</a>
                 @if ($slider?->tr('btn2_text'))
                     <a class="btn btn-hero-ghost btn-lg"
                         href="{{ resolve_link($slider->btn2_link, 'front.about') }}">{{ $slider->tr('btn2_text') }}</a>

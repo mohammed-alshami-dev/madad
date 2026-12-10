@@ -199,8 +199,6 @@ return [
     'trust_progress_text' => 'ترى المبلغ المجموع والمتبقي لكل حملة',
     'trust_account_title' => 'سجل تبرعاتك',
     'trust_account_text' => 'تابع كل تبرعاتك من حسابك',
-    'carousel_prev' => 'الشريحة السابقة',
-    'carousel_next' => 'الشريحة التالية',
 
     // Donation page
     'impact_title' => 'ماذا يغطي تبرعك',

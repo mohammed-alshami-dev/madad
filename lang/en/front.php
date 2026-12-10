@@ -199,8 +199,6 @@ return [
     'trust_progress_text' => 'See raised and remaining amounts for every campaign',
     'trust_account_title' => 'Your donation history',
     'trust_account_text' => 'Track all your donations from your account',
-    'carousel_prev' => 'Previous slide',
-    'carousel_next' => 'Next slide',
 
     // Donation page
     'impact_title' => 'What your gift covers',

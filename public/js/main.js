@@ -23,26 +23,20 @@
         var $hero = $(".hero-carousel");
         if (!$hero.length) return;
 
+        // Photo + words slide together; autoplay every 3 s, drag or swipe to move by hand
         $hero.owlCarousel({
-            animateOut: reduceMotion ? false : 'fadeOut',
             rtl: isRtl,
             items: 1,
             autoplay: !reduceMotion && $hero.children().length > 1,
             autoplayTimeout: 3000,
             autoplayHoverPause: true,
-            smartSpeed: reduceMotion ? 0 : 900,
+            smartSpeed: reduceMotion ? 0 : 700,
             dots: true,
             loop: $hero.children().length > 1,
-            nav: true,
-            navElement: 'button type="button"',
-            navText: [
-                '<i class="bi bi-chevron-' + (isRtl ? 'right' : 'left') + '" aria-hidden="true"></i>',
-                '<i class="bi bi-chevron-' + (isRtl ? 'left' : 'right') + '" aria-hidden="true"></i>'
-            ]
+            nav: false,
+            mouseDrag: true,
+            touchDrag: true
         });
-        $hero.find('.owl-prev, .owl-next').removeAttr('role');
-        $hero.find('.owl-prev').attr('aria-label', $hero.closest('.hero').data('prev'));
-        $hero.find('.owl-next').attr('aria-label', $hero.closest('.hero').data('next'));
         var labelDots = function () {
             $hero.find('.owl-dot').each(function (i) {
                 $(this).attr({ role: 'button', tabindex: 0, 'aria-label': (i + 1), 'aria-pressed': $(this).hasClass('active') });
@@ -68,8 +62,7 @@
             autoplay: !reduceMotion,
             smartSpeed: reduceMotion ? 0 : 1000,
             animateIn: reduceMotion ? false : 'fadeIn',
-            animateOut: reduceMotion ? false : 'fadeOut',
-            dots: false,
+                        dots: false,
             loop: true,
             nav: true,
             navText: [

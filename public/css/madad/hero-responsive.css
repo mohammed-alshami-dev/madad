@@ -39,10 +39,6 @@
         padding-bottom: 4.5rem;
     }
 
-    .hero-carousel .owl-nav {
-        display: none;
-    }
-
     .hero-carousel .owl-dots {
         bottom: 1.25rem;
         inset-inline-start: 50%;

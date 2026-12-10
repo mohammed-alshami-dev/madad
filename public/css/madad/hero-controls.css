@@ -1,38 +1,4 @@
-/* Carousel controls: round arrows + dots, sitting under the text */
-.hero-carousel .owl-nav {
-    position: absolute;
-    z-index: 3;
-    bottom: 6.75rem;
-    inset-inline-start: calc((100% - var(--hero-container)) / 2 + 6rem);
-    display: flex;
-    gap: .5rem;
-}
-
-[dir="rtl"] .hero-carousel .owl-nav {
-    flex-direction: row-reverse;
-}
-
-.hero-carousel .owl-nav .owl-prev,
-.hero-carousel .owl-nav .owl-next {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1.5px solid var(--forest) !important;
-    background: #fff !important;
-    color: var(--forest) !important;
-    font-size: 1rem !important;
-    transition: background .2s ease, color .2s ease;
-}
-
-.hero-carousel .owl-nav .owl-prev:hover,
-.hero-carousel .owl-nav .owl-next:hover {
-    background: var(--forest) !important;
-    color: #fff !important;
-}
-
+/* Carousel controls: dots under the words (slides also move by drag or swipe) */
 .hero-carousel .owl-dots {
     position: absolute;
     z-index: 3;

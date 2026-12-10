@@ -2,8 +2,7 @@
 @php
     $slides = $sliders->isNotEmpty() ? $sliders : collect([null]);
 @endphp
-<section class="hero" aria-roledescription="carousel" aria-label="{{ __('front.hero_label') }}"
-    data-prev="{{ __('front.carousel_prev') }}" data-next="{{ __('front.carousel_next') }}">
+<section class="hero" aria-roledescription="carousel" aria-label="{{ __('front.hero_label') }}">
     <div class="hero-stage">
         <div class="owl-carousel hero-carousel">
             @foreach ($slides as $slider)
