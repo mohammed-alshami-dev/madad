@@ -1,56 +1,7 @@
 @extends('front.app')
 @section('title', config('app.name' . (app()->getLocale() === 'ar' ? '_ar' : '')) . ' | ' . __('front.slogan'))
 @section('content')
-    <!-- Hero Start -->
-    @php
-        $slides = $sliders->isNotEmpty() ? $sliders : collect([null]);
-    @endphp
-    <section class="hero" aria-roledescription="carousel" aria-label="{{ __('front.hero_label') }}"
-        data-prev="{{ __('front.carousel_prev') }}" data-next="{{ __('front.carousel_next') }}">
-        <div class="owl-carousel hero-carousel">
-            @foreach ($slides as $slider)
-                @php
-                    $title = $slider?->title_trans ?? __('front.slogan');
-                    $text = $slider?->content_trans ?? __('front.site_description');
-                    $heading = $loop->first ? 'h1' : 'h2';
-                @endphp
-                <div class="hero-slide" role="group" aria-roledescription="slide"
-                    aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
-                    <img class="hero-bg" src="{{ asset($slider?->image?->path ?? 'uploads/default/slider.webp') }}" alt=""
-                        @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
-                    <div class="container hero-content">
-                        <div class="hero-text">
-                            <{{ $heading }} class="hero-title">{{ $title }}</{{ $heading }}>
-                            <p class="hero-lead">{{ $text }}</p>
-                            <div class="hero-actions">
-                                @if (! $slider || $slider->tr('btn1_text'))
-                                    <a class="btn btn-primary btn-lg"
-                                        href="{{ $slider ? resolve_link($slider->btn1_link, 'front.donations') : route('front.donations') }}"><i
-                                            class="fa fa-heart me-2" aria-hidden="true"></i>{{ $slider ? $slider->tr('btn1_text') : __('front.donate_now') }}</a>
-                                @endif
-                                @if ($slider?->tr('btn2_text'))
-                                    <a class="btn btn-outline-light btn-lg"
-                                        href="{{ resolve_link($slider->btn2_link, 'front.about') }}">{{ $slider->tr('btn2_text') }}</a>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-
-        <div class="container hero-trust-wrap">
-            <ul class="hero-trust list-unstyled">
-                <li><span class="hero-trust-icon"><i class="fa fa-lock" aria-hidden="true"></i></span>
-                    <span><strong>{{ __('front.trust_secure_title') }}</strong>{{ __('front.trust_secure_text') }}</span></li>
-                <li><span class="hero-trust-icon"><i class="fa fa-chart-simple" aria-hidden="true"></i></span>
-                    <span><strong>{{ __('front.trust_progress_title') }}</strong>{{ __('front.trust_progress_text') }}</span></li>
-                <li><span class="hero-trust-icon"><i class="fa fa-receipt" aria-hidden="true"></i></span>
-                    <span><strong>{{ __('front.trust_account_title') }}</strong>{{ __('front.trust_account_text') }}</span></li>
-            </ul>
-        </div>
-    </section>
-    <!-- Hero End -->
+    @include('front.partials.hero')
 
 
     <!-- Slogan Strip Start -->

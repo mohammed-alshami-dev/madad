@@ -19,7 +19,8 @@
 }
 
 .site-header {
-    background: #fff;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: saturate(1.4) blur(10px);
     transition: box-shadow .25s ease;
     z-index: 1030;
 }
@@ -29,8 +30,8 @@
 }
 
 .header-top {
-    background: var(--bs-secondary);
-    color: rgba(255, 255, 255, .92);
+    background: #eef5f3;
+    color: var(--text);
     font-size: .9rem;
 }
 
@@ -49,17 +50,17 @@
 }
 
 .header-contact i {
-    color: var(--bs-primary);
+    color: var(--amber-ink);
 }
 
 .header-contact a,
 .header-social a {
-    color: rgba(255, 255, 255, .92);
+    color: var(--text);
 }
 
 .header-contact a:hover,
 .header-social a:hover {
-    color: var(--bs-primary);
+    color: var(--forest);
 }
 
 .header-social {

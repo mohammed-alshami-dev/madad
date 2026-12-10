@@ -1,9 +1,9 @@
-/* Carousel controls: round arrows + dots at the bottom of the photo */
+/* Carousel controls: round arrows + dots, sitting under the text */
 .hero-carousel .owl-nav {
     position: absolute;
     z-index: 3;
-    bottom: 6.5rem;
-    inset-inline-end: calc((100% - var(--hero-container)) / 2 + .75rem);
+    bottom: 6.75rem;
+    inset-inline-start: calc((100% - var(--hero-container)) / 2 + 6rem);
     display: flex;
     gap: .5rem;
 }
@@ -14,30 +14,29 @@
 
 .hero-carousel .owl-nav .owl-prev,
 .hero-carousel .owl-nav .owl-next {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, .45) !important;
-    background: rgba(255, 255, 255, .1) !important;
-    color: #fff !important;
-    font-size: 1.1rem !important;
+    border: 1.5px solid var(--forest) !important;
+    background: #fff !important;
+    color: var(--forest) !important;
+    font-size: 1rem !important;
     transition: background .2s ease, color .2s ease;
 }
 
 .hero-carousel .owl-nav .owl-prev:hover,
 .hero-carousel .owl-nav .owl-next:hover {
-    background: var(--bs-primary) !important;
-    border-color: var(--bs-primary) !important;
-    color: #1f1a0a !important;
+    background: var(--forest) !important;
+    color: #fff !important;
 }
 
 .hero-carousel .owl-dots {
     position: absolute;
     z-index: 3;
-    bottom: calc(6.5rem + 12px);
+    bottom: calc(6.75rem + 10px);
     inset-inline-start: calc((100% - var(--hero-container)) / 2 + .75rem);
     display: flex;
     gap: .35rem;
@@ -56,11 +55,11 @@
     width: 10px;
     height: 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .5);
+    background: rgba(26, 104, 91, .25);
     transition: width .25s ease, background .25s ease;
 }
 
 .hero-carousel .owl-dot.active span {
     width: 28px;
-    background: var(--bs-primary);
+    background: var(--amber);
 }

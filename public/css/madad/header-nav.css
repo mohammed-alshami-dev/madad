@@ -5,13 +5,21 @@
     min-height: 44px;
     padding: .55rem 1.25rem;
     border-radius: 999px;
-    color: #1f1a0a;
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
     font-weight: 700;
-    box-shadow: 0 6px 16px rgba(255, 172, 0, .35);
+    box-shadow: 0 6px 16px rgba(31, 77, 58, .25);
+}
+
+.btn-donate .fa-heart {
+    color: var(--amber);
 }
 
 .btn-donate:hover {
-    color: #1f1a0a;
+    background: #17402f;
+    border-color: #17402f;
+    color: #fff;
     transform: translateY(-1px);
 }
 
@@ -77,31 +85,39 @@
     }
 }
 
-/* Language switch: a visible pill button with an icon */
-.main-nav .navbar-nav .nav-link.lang-switch {
+/* Language switch: two small segments, the current language filled amber */
+.lang-switch {
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
-    min-height: 44px;
-    padding: .4rem 1rem;
-    border: 1.5px solid #cfdad7;
+    padding: 3px;
+    border: 1.5px solid #e4d9bd;
     border-radius: 999px;
-    color: var(--forest);
+    background: #fffaf0;
+}
+
+.lang-seg {
+    min-width: 46px;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    color: var(--text);
+    font-size: .9rem;
     font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
 }
 
-.main-nav .navbar-nav .nav-link.lang-switch i {
-    font-size: 1.25rem;
+a.lang-seg:hover {
+    color: var(--forest);
+    background: rgba(255, 172, 0, .18);
 }
 
-.main-nav .navbar-nav .nav-link.lang-switch:hover {
-    background: var(--forest);
-    border-color: var(--forest);
-    color: #fff;
+.lang-seg.is-current {
+    background: var(--amber);
+    color: #1f1a0a;
 }
 
 @media (max-width: 1199.98px) {
-    .main-nav .navbar-nav .nav-link.lang-switch {
+    .lang-switch {
         align-self: flex-start;
         margin: .25rem 0;
     }
@@ -119,11 +135,7 @@
         font-size: .95rem;
     }
 
-    .main-nav .navbar-nav .nav-link.lang-switch {
-        padding-inline: .8rem;
-    }
-
-    .main-nav .btn-donate {
+        .main-nav .btn-donate {
         padding-inline: 1rem;
     }
 }

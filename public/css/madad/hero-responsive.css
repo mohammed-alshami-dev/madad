@@ -1,17 +1,19 @@
 @media (max-width: 991.98px) {
     .hero-slide {
-        min-height: 560px;
-        align-items: flex-end;
+        min-height: 0;
     }
 
-    .hero-slide::before,
-    [dir="rtl"] .hero-slide::before {
-        background: linear-gradient(0deg, rgba(9, 38, 33, .95) 0%, rgba(9, 38, 33, .78) 55%, rgba(9, 38, 33, .35) 100%);
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 2.5rem;
+        padding-bottom: 4.5rem;
     }
 
-    .hero-content {
-        padding-top: 4rem;
-        padding-bottom: 7rem;
+    .hero-photo {
+        order: -1;
+        width: min(78%, 300px);
+        aspect-ratio: 5 / 4;
     }
 
     .hero-carousel .owl-nav {
@@ -26,10 +28,6 @@
 
     [dir="rtl"] .hero-carousel .owl-dots {
         transform: translateX(50%);
-    }
-
-    .hero-content {
-        padding-bottom: 4rem;
     }
 
     .hero-trust-wrap {

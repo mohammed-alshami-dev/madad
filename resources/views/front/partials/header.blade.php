@@ -62,13 +62,7 @@
                         @endforeach
                     </div>
                     <div class="navbar-nav nav-aux">
-                        @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                            @if ($localeCode !== app()->getLocale())
-                                <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                    data-turbo="false" hreflang="{{ $localeCode }}" lang="{{ $localeCode }}" class="nav-item nav-link lang-switch"
-                                    title="{{ __('front.switch_language') }}"><i class="fa fa-language" aria-hidden="true"></i><span>{{ $properties['native'] }}</span></a>
-                            @endif
-                        @endforeach
+                        <x-lang-switch />
 
                         @auth
                             @if (auth()->user()->type === 'admin')

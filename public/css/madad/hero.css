@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero: full-bleed photo, dark green overlay for readable white text
+   Hero: soft light background, words on one side, a photo in an arch on the other
    ========================================================================== */
 .hero {
     position: relative;
@@ -11,77 +11,42 @@
 @media (min-width: 1400px) { .hero { --hero-container: 1320px; } }
 
 .hero-carousel {
-    background: var(--bs-secondary);
+    background:
+        radial-gradient(60% 70% at 92% 0%, rgba(26, 104, 91, .14), transparent 70%),
+        radial-gradient(45% 60% at 8% 100%, rgba(255, 172, 0, .16), transparent 70%),
+        radial-gradient(40% 50% at 50% 100%, rgba(120, 160, 255, .10), transparent 70%),
+        #f7faf9;
 }
 
 .hero-slide {
-    position: relative;
-    min-height: min(78vh, 720px);
+    min-height: min(74vh, 660px);
     display: flex;
     align-items: center;
-    overflow: hidden;
 }
 
-.hero-bg {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100%;
-    object-fit: cover;
-}
-
-.hero-slide::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, rgba(9, 38, 33, .92) 0%, rgba(9, 38, 33, .72) 45%, rgba(9, 38, 33, .25) 100%);
-}
-
-[dir="rtl"] .hero-slide::before {
-    background: linear-gradient(270deg, rgba(9, 38, 33, .92) 0%, rgba(9, 38, 33, .72) 45%, rgba(9, 38, 33, .25) 100%);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding-top: 4.5rem;
-    padding-bottom: 11rem;
-}
-
-.hero-text {
-    max-width: 640px;
-    color: #fff;
-}
-
-.hero-eyebrow {
-    display: inline-flex;
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
     align-items: center;
-    gap: .5rem;
-    padding: .4rem .9rem;
-    margin-bottom: 1.25rem;
-    border-radius: 999px;
-    background: rgba(255, 172, 0, .16);
-    border: 1px solid rgba(255, 172, 0, .5);
-    color: #ffd27a;
-    font-size: .9rem;
-    font-weight: 600;
+    gap: 3rem;
+    padding-top: 3rem;
+    padding-bottom: 9rem;
 }
 
 .hero-title {
-    color: #fff;
-    font-size: clamp(2.2rem, 5vw, 4rem);
+    color: var(--forest);
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
     line-height: 1.2;
     margin-bottom: 1.25rem;
     text-wrap: balance;
 }
 
 .hero-lead {
-    color: rgba(255, 255, 255, .9);
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-    line-height: 1.8;
+    max-width: 540px;
     margin-bottom: 2rem;
-    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.85;
 }
 
 .hero-actions {
@@ -99,12 +64,46 @@
 
 .hero-actions .btn-primary {
     color: #1f1a0a;
+    box-shadow: 0 10px 24px rgba(255, 172, 0, .32);
 }
 
-.hero-actions .btn-outline-light {
-    border-width: 2px;
+.btn-hero-ghost {
+    border: 2px solid var(--forest);
+    color: var(--forest);
+    background: transparent;
 }
 
-.hero-actions .btn-outline-light:hover {
-    color: var(--bs-secondary);
+.btn-hero-ghost:hover {
+    background: var(--forest);
+    color: #fff;
+}
+
+/* The photo sits in an arch, with a warm amber arch peeking out behind it */
+.hero-photo {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 5;
+}
+
+.hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(-18px, 18px);
+    border-radius: 999px 999px 32px 32px;
+    background: linear-gradient(160deg, #ffc84d, var(--amber));
+}
+
+[dir="rtl"] .hero-photo::before {
+    transform: translate(18px, 18px);
+}
+
+.hero-photo img {
+    position: relative;
+    width: 100% !important;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 999px 999px 32px 32px;
+    box-shadow: 0 24px 50px rgba(15, 45, 40, .18);
 }
