@@ -28,12 +28,12 @@
     color: var(--forest) !important;
 }
 
-/* Links are green; the footer gets its own light links below */
-a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link) {
+/* Links are green. :where() keeps this rule's weight at zero so footer, breadcrumb and button colours win. */
+a:where(:not(.btn, .nav-link, .navbar-brand, .skip-link)) {
     color: var(--forest);
 }
 
-a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):hover {
+a:where(:not(.btn, .nav-link, .navbar-brand, .skip-link)):hover {
     color: #0f4a40;
 }
 
@@ -80,11 +80,11 @@ a.lang-seg:hover {
     background: linear-gradient(rgba(10, 42, 36, .96), rgba(10, 42, 36, .96)), url(../../img/bg-footer.webp) center / cover no-repeat;
 }
 
-.footer a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link) {
+.footer a:not(.btn) {
     color: #d7e8e4;
 }
 
-.footer a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):hover {
+.footer a:not(.btn):hover {
     color: #fff;
 }
 
@@ -107,4 +107,31 @@ a.lang-seg:hover {
 /* One rhythm for every section */
 main .py-5:not(.donate-form) {
     padding-block: clamp(3rem, 6vw, 5rem) !important;
+}
+
+/* ==========================================================================
+   Photos get a thin, soft amber frame so they stand out from the white and green
+   ========================================================================== */
+.campaign-card-media::after,
+.campaign-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px rgba(255, 172, 0, .55);
+    pointer-events: none;
+}
+
+.about-img img,
+.auth-aside img,
+.campaign-thumbs img,
+.footer .row.g-2 img,
+.team-item img,
+.credits-list img {
+    outline: 2px solid rgba(255, 172, 0, .55);
+    outline-offset: -2px;
+}
+
+.about-img img {
+    border-radius: 16px;
 }
