@@ -1,9 +1,6 @@
-{{-- Home hero: fixed words and buttons on one side, photos that change by themselves on the other. Needs $sliders. --}}
+{{-- Home hero: slides (photo + words) that change by themselves every few seconds. Needs $sliders. --}}
 @php
     $slides = $sliders->isNotEmpty() ? $sliders : collect([null]);
-    $first = $slides->first();
-    $title = $first?->title_trans ?? __('front.slogan');
-    $text = $first?->content_trans ?? __('front.site_description');
 @endphp
 <section class="hero" aria-roledescription="carousel" aria-label="{{ __('front.hero_label') }}"
     data-prev="{{ __('front.carousel_prev') }}" data-next="{{ __('front.carousel_next') }}">
@@ -14,17 +11,6 @@
             @endforeach
         </div>
 
-        <div class="container hero-grid">
-            <div class="hero-text">
-                <h1 class="hero-title">{{ $title }}</h1>
-                <p class="hero-lead">{{ $text }}</p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary btn-lg" href="{{ route('front.donations') }}"><i class="fa fa-heart me-2"
-                            aria-hidden="true"></i>{{ __('front.donate_now') }}</a>
-                    <a class="btn btn-hero-ghost btn-lg" href="{{ route('front.about') }}">{{ __('front.nav_about') }}</a>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="container hero-trust-wrap">

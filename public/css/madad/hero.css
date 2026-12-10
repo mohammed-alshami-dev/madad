@@ -12,7 +12,7 @@
 
 .hero-stage {
     position: relative;
-    min-height: clamp(540px, 80vh, 680px);
+    min-height: clamp(600px, 84vh, 720px);
     display: flex;
     align-items: center;
     background:
@@ -37,10 +37,11 @@
 .hero-slide {
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
 }
 
 .hero-grid {
-    pointer-events: none;
     padding-top: 3rem;
     padding-bottom: 9rem;
 }
@@ -51,6 +52,24 @@
     line-height: 1.2;
     margin-bottom: 1.25rem;
     text-wrap: balance;
+}
+
+.hero .hero-title {
+    line-height: 1.3;
+    min-height: calc(2 * 1.3em);
+    height: calc(2 * 1.3em);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero .hero-lead {
+    height: calc(3 * 1.85em);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .hero-lead {
@@ -123,6 +142,5 @@
 }
 
 .hero-text {
-    pointer-events: auto;
     max-width: 560px;
 }
