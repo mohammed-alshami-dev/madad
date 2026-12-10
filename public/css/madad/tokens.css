@@ -66,6 +66,30 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
 
+@font-face {
+    font-family: "El Messiri";
+    src: url("../../fonts/el-messiri-arabic-500-normal.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: "El Messiri";
+    src: url("../../fonts/el-messiri-arabic-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: "El Messiri";
+    src: url("../../fonts/el-messiri-arabic-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
     --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
     --font-display: "Fraunces", "IBM Plex Sans Arabic", Georgia, serif;
@@ -82,7 +106,15 @@
 
 [lang="ar"] {
     --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
-    --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+    /* El Messiri: calligraphic Arabic with a warm, hand-drawn rhythm, used for headings and the brand */
+    --font-display: "El Messiri", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4,
+[lang="ar"] .display-1, [lang="ar"] .display-2, [lang="ar"] .display-3, [lang="ar"] .display-4, [lang="ar"] .display-5,
+[lang="ar"] .brand-text strong {
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 body {

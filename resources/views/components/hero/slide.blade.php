@@ -1,11 +1,15 @@
 @props(['slider' => null, 'index' => 1, 'count' => 1])
-{{-- One hero slide: words on one side, a photo in an arch on the other. --}}
+{{-- One hero slide: words on one side, a photo that melts into the page on the other. --}}
 @php
     $title = $slider?->title_trans ?? __('front.slogan');
     $text = $slider?->content_trans ?? __('front.site_description');
     $heading = $index === 1 ? 'h1' : 'h2';
 @endphp
 <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="{{ $index }} / {{ $count }}">
+    <div class="hero-photo" aria-hidden="true">
+        <img src="{{ asset($slider?->image?->path ?? 'uploads/default/slider.webp') }}" alt=""
+            @if ($index === 1) fetchpriority="high" @else loading="lazy" @endif>
+    </div>
     <div class="container hero-grid">
         <div class="hero-text">
             <{{ $heading }} class="hero-title">{{ $title }}</{{ $heading }}>
@@ -21,10 +25,6 @@
                         href="{{ resolve_link($slider->btn2_link, 'front.about') }}">{{ $slider->tr('btn2_text') }}</a>
                 @endif
             </div>
-        </div>
-        <div class="hero-photo" aria-hidden="true">
-            <img src="{{ asset($slider?->image?->path ?? 'uploads/default/slider.webp') }}" alt=""
-                @if ($index === 1) fetchpriority="high" @else loading="lazy" @endif>
         </div>
     </div>
 </div>

@@ -3,17 +3,23 @@
         min-height: 0;
     }
 
+    .hero-slide {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding-top: 2.5rem;
+        padding-top: 1.5rem;
         padding-bottom: 4.5rem;
     }
 
-    .hero-photo {
-        order: -1;
-        width: min(78%, 300px);
-        aspect-ratio: 5 / 4;
+    .hero-photo,
+    [dir="rtl"] .hero-photo {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
     }
 
     .hero-carousel .owl-nav {
