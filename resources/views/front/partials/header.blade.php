@@ -1,29 +1,8 @@
-{{-- Sticky header: contact strip, brand, navigation, donate button. Needs $siteName, $phone, $email, $address, $socialLinks, $socialNames. --}}
+{{-- Sticky header: brand, navigation, language, donate button. Needs $siteName. --}}
     <a class="skip-link" href="#main">{{ __('front.skip_to_content') }}</a>
     <header class="site-header sticky-top">
-        <div class="header-top d-none d-lg-block">
-            <div class="container d-flex align-items-center justify-content-between">
-                <ul class="header-contact list-unstyled d-flex align-items-center m-0">
-                    @if ($address)
-                        <li><i class="fa fa-location-dot" aria-hidden="true"></i>{{ $address }}</li>
-                    @endif
-                    @if ($phone)
-                        <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><bdi>{{ $phone }}</bdi></a></li>
-                    @endif
-                    @if ($email)
-                        <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:{{ $email }}">{{ $email }}</a></li>
-                    @endif
-                </ul>
-                <div class="d-flex align-items-center header-social">
-                    @foreach ($socialLinks as $icon => $url)
-                        <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $socialNames[$icon] }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
         <nav class="navbar navbar-expand-xl main-nav" aria-label="{{ __('front.nav_menu') }}">
-            <div class="container">
+            <div class="container-fluid header-inner">
                 <a href="{{ route('front.index') }}" class="navbar-brand brand">
                     @if (setting('site_logo'))
                         <img height="52" src="{{ asset(setting('site_logo')) }}" alt="{{ $siteName }}">

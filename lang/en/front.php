@@ -210,6 +210,7 @@ return [
     'raised_of_goal' => 'raised of :goal goal',
     'choose_amount' => 'Choose a donation amount',
     'donate_amount' => 'Donate :amount',
+    'auth_welcome' => 'Welcome to the Madad family. Each of us makes a difference for a family in Gaza.',
     'lang_short_ar' => 'عربي',
     'lang_short_en' => 'EN',
     'switch_language' => 'Change language',

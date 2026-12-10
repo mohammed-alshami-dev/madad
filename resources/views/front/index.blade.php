@@ -5,7 +5,7 @@
 
 
     <!-- Slogan Strip Start -->
-    <div class="container-fluid bg-primary mb-5">
+    <div class="container-fluid section-mint mb-5">
         <div class="container">
             <div class="row g-0 align-items-center">
                 <div class="col-lg-9">

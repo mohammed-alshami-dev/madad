@@ -1,5 +1,5 @@
 <!-- Newsletter Start -->
-<div class="container-fluid bg-primary py-5 mt-5" id="newsletter">
+<div class="container-fluid section-forest py-5 mt-5" id="newsletter">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-7 text-center">
@@ -10,7 +10,7 @@
                         placeholder="{{ __('front.subscribe_placeholder') }}" value="{{ old('email') }}" style="height: 60px;">
                     <button type="submit" aria-label="{{ __('front.subscribe_title') }}"
                         class="btn btn-lg-square shadow-none position-absolute top-0 end-0 mt-2 me-2"><i
-                            class="fa fa-paper-plane text-primary fs-4"></i></button>
+                            class="fa fa-paper-plane text-secondary fs-4"></i></button>
                 </form>
                 @error('email')
                     <p class="text-danger mb-1">{{ $message }}</p>

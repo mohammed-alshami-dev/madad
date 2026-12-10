@@ -23,7 +23,7 @@
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <div class="h-100 bg-primary p-4 text-center">
+                        <div class="h-100 section-mint p-4 text-center">
                             <p class="fs-5 text-dark">{{ __('front.about_cta') }}</p>
                             <a class="btn btn-secondary py-2 px-4" href="{{ route('front.donations') }}">{{ __('front.donate_now') }}</a>
                         </div>

@@ -9,7 +9,7 @@
                         <p class="fs-5 mb-0">{{ setting('donate_description') }}</p>
                     </div>
                 </div>
-                <div class="col-lg-5 donate-form bg-primary py-5 text-center">
+                <div class="col-lg-5 donate-form section-mint py-5 text-center">
                     <div class="h-100 p-5">
                         <form action="{{ route('front.donate_process') }}" method="POST">
                             @csrf

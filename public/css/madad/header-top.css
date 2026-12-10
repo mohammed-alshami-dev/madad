@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Header (single sticky bar) — replaces the template's top bar + boxed nav
+   Header: one sticky bar
    Text on white / dark green only, so every link passes 4.5:1 contrast.
    ========================================================================== */
 .skip-link {
@@ -27,50 +27,4 @@
 
 .site-header.is-scrolled {
     box-shadow: 0 6px 24px rgba(15, 45, 40, .10);
-}
-
-.header-top {
-    background: #eef5f3;
-    color: var(--text);
-    font-size: .9rem;
-}
-
-.header-top .container {
-    min-height: 42px;
-}
-
-.header-contact {
-    gap: 1.75rem;
-}
-
-.header-contact li {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-}
-
-.header-contact i {
-    color: var(--amber-ink);
-}
-
-.header-contact a,
-.header-social a {
-    color: var(--text);
-}
-
-.header-contact a:hover,
-.header-social a:hover {
-    color: var(--forest);
-}
-
-.header-social {
-    gap: .25rem;
-}
-
-.header-social a {
-    width: 36px;
-    height: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 }

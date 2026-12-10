@@ -210,6 +210,7 @@ return [
     'raised_of_goal' => 'تم جمعه من هدف :goal',
     'choose_amount' => 'اختر مبلغ التبرع',
     'donate_amount' => 'تبرّع بمبلغ :amount',
+    'auth_welcome' => 'أهلاً بك في عائلة مدد. كل واحد فينا بيصنع فرقاً لعائلة بغزة.',
     'lang_short_ar' => 'عربي',
     'lang_short_en' => 'EN',
     'switch_language' => 'تغيير اللغة',

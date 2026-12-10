@@ -28,9 +28,9 @@
             rtl: isRtl,
             items: 1,
             autoplay: !reduceMotion && $hero.children().length > 1,
-            autoplayTimeout: 7000,
+            autoplayTimeout: 3000,
             autoplayHoverPause: true,
-            smartSpeed: reduceMotion ? 0 : 700,
+            smartSpeed: reduceMotion ? 0 : 900,
             dots: true,
             loop: $hero.children().length > 1,
             nav: true,
@@ -54,7 +54,7 @@
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
         });
         $hero.on('focusin', function () { $hero.trigger('stop.owl.autoplay'); });
-        $hero.on('focusout', function () { if (!reduceMotion) $hero.trigger('play.owl.autoplay', [7000]); });
+        $hero.on('focusout', function () { if (!reduceMotion) $hero.trigger('play.owl.autoplay', [3000]); });
 
 
     }

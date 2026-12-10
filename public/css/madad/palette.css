@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Palette: green and white carry the site. Amber is kept for the logo mark and
+   the main call-to-action buttons only, so it stays a signal and is not wallpaper.
+   Loaded last, so it also retires the template's amber blocks.
+   ========================================================================== */
+.section-mint,
+.bg-mint {
+    background: #eef5f3;
+    color: var(--text);
+}
+
+.section-mint h1, .section-mint h2, .section-mint h3, .section-mint h4 {
+    color: var(--forest);
+}
+
+.section-forest {
+    background: var(--forest);
+    color: rgba(255, 255, 255, .9);
+}
+
+.section-forest h1, .section-forest h2 {
+    color: #fff;
+}
+
+/* Small icons and ticks: green, not amber (stars stay amber) */
+.fa.text-primary:not(.fa-star),
+.bi.text-primary {
+    color: var(--forest) !important;
+}
+
+/* Links are green; the footer gets its own light links below */
+a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link) {
+    color: var(--forest);
+}
+
+a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):hover {
+    color: #0f4a40;
+}
+
+/* Header and carousel details */
+@media (min-width: 1200px) {
+    .main-nav .navbar-nav .nav-link.active::after {
+        background: var(--forest);
+    }
+}
+
+.lang-seg.is-current {
+    background: var(--forest);
+    color: #fff;
+}
+
+.lang-switch {
+    border-color: #cfe0dc;
+    background: #f4f9f8;
+}
+
+a.lang-seg:hover {
+    background: rgba(26, 104, 91, .1);
+}
+
+.hero-carousel .owl-dot.active span {
+    background: var(--forest);
+}
+
+/* Template's decorative amber corners become soft green */
+.banner .banner-inner::before,
+.donate .donate-text::before {
+    border-top-color: #cfe3de;
+}
+
+.testimonial-img::before,
+.section-title::before,
+.section-title::after {
+    background: #cfe3de;
+    border-color: #cfe3de;
+}
+
+/* Footer: deep green instead of near-black, soft links */
+.footer {
+    background: linear-gradient(rgba(10, 42, 36, .96), rgba(10, 42, 36, .96)), url(../../img/bg-footer.webp) center / cover no-repeat;
+}
+
+.footer a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link) {
+    color: #d7e8e4;
+}
+
+.footer a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):hover {
+    color: #fff;
+}
+
+.footer .btn.btn-square.btn-primary {
+    background: rgba(255, 255, 255, .12);
+    border-color: transparent;
+    color: #fff;
+}
+
+.footer .btn.btn-square.btn-primary:hover {
+    background: var(--amber);
+    color: #1f1a0a;
+}
+
+/* Header uses the full width, with comfortable side padding */
+.header-inner {
+    padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+/* One rhythm for every section */
+main .py-5:not(.donate-form) {
+    padding-block: clamp(3rem, 6vw, 5rem) !important;
+}
