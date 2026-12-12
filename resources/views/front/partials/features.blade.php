@@ -17,7 +17,7 @@
                             @php $dark = in_array($loop->iteration, [2, 3]); @endphp
                             <div class="col-sm-6">
                                 <div class="text-center py-5 px-4 h-100 {{ $dark ? 'bg-secondary' : 'bg-mint' }}">
-                                    <i class="fa {{ $item['icon'] }} fa-3x {{ $dark ? 'text-white' : 'text-secondary' }} mb-3"></i>
+                                    <span class="stat-badge mb-3"><i class="fa {{ $item['icon'] }} fa-2x" aria-hidden="true"></i></span>
                                     <h1 class="display-5 mb-0 {{ $dark ? 'text-white' : '' }}" data-toggle="counter-up">
                                         {{ number_format($item['value']) }}</h1>
                                     <span class="{{ $dark ? 'text-white' : 'text-dark' }}">{{ $item['label'] }}</span>

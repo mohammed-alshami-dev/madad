@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Amber accents: the site is green and white, and amber is the warm spark inside
+   the shapes (corners, icon badges, small bars) so they feel alive, never a big fill.
+   ========================================================================== */
+
+/* Corner triangles on the winter banner and the quick-donate block */
+.banner .banner-inner::before,
+.donate .donate-text::before {
+    border-top-color: #ffc43d;
+}
+
+/* A thin amber ribbon sits along the green corner, so each corner holds both colours */
+.banner .banner-inner::after,
+.donate .donate-text::after {
+    border-bottom-color: var(--forest);
+    filter: drop-shadow(-6px -6px 0 #ffc43d);
+}
+
+/* Four number tiles: icons sit in a round amber badge */
+.stat-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(255, 172, 0, .2);
+    color: var(--forest);
+}
+
+.bg-secondary .stat-badge {
+    background: rgba(255, 255, 255, .12);
+    box-shadow: 0 0 0 2px rgba(255, 172, 0, .7);
+    color: var(--amber);
+}
+
+/* Service tiles: warm amber square, green icon, short amber bar under the title */
+.service-item .btn-square {
+    border-radius: 18px;
+    background: rgba(255, 172, 0, .18) !important;
+}
+
+.service-item h3::after {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 3px;
+    margin-top: .55rem;
+    border-radius: 3px;
+    background: var(--amber);
+}
+
+/* Cards with a paper texture get an amber edge along the reading side */
+.service-title {
+    border-inline-start: 5px solid var(--amber);
+}
+
+.section-mint:not(.container-fluid) {
+    border-inline-start: 5px solid var(--amber);
+}
+
+/* Trust points under the hero */
+.hero-trust-icon {
+    background: rgba(255, 172, 0, .2);
+    color: var(--forest);
+}
+
+/* Quick-donate panel: a thin amber line on top */
+.donate-form.section-mint {
+    border-top: 4px solid var(--amber);
+}
